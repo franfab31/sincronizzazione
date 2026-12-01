@@ -1,6 +1,7 @@
-opencv-python
-mediapipe
-pylsl
+opencv-python   # camera, video, finestre
+mediapipe       # punti del volto (occhi, testa, sguardo)
+pylsl           # orologio comune e stream del caschetto (Lab Streaming Layer)
 numpy
-matplotlib
-pyorbbecsdk2
+sounddevice     # bip su cuffie e altoparlanti
+matplotlib      # grafico di analizza.py rapporto (facoltativo)
+pyorbbecsdk2    # camera Orbbec Gemini 335 (SDK v2); Python 3.8-3.13

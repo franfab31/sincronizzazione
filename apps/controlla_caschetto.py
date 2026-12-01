@@ -1,3 +1,15 @@
+"""Controllo del caschetto prima di registrare (da usare la prima volta con l'EPOC X vero).
+
+Cerca gli stream LSL, ascolta quello EEG per qualche secondo e dice:
+  - nome, frequenza dichiarata e canali dello stream (servono COUNTER e i 14 canali dell'EPOC X);
+  - la frequenza misurata e quanti campioni arrivano insieme (a blocchi o uno alla volta);
+  - il contatore: valore minimo e massimo, di quanto avanza, e quindi il MODULO da usare
+    con registra.py (--modulo);
+  - il livello e il rumore dei canali frontali AF3/AF4 (quelli che vedono gli occhi).
+
+    python apps/controlla_caschetto.py              # 10 secondi
+    python apps/controlla_caschetto.py --secondi 30
+"""
 from __future__ import annotations
 
 import argparse
@@ -8,11 +20,11 @@ from collections import Counter
 QUI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, QUI)
 
-from pylsl import StreamInlet, resolve_streams
+from pylsl import StreamInlet, resolve_streams  # noqa: E402
 
-from ev_sync.clock import local_clock
-from ev_sync.eeg_source import channel_labels
-from ev_sync.types import EPOC_CHANNELS
+from ev_sync.clock import local_clock  # noqa: E402
+from ev_sync.eeg_source import channel_labels  # noqa: E402
+from ev_sync.types import EPOC_CHANNELS  # noqa: E402
 
 
 def main() -> int:
@@ -21,7 +33,7 @@ def main() -> int:
     ap.add_argument("--stream", default="EEG", help="tipo dello stream da controllare")
     arg = ap.parse_args()
 
-
+    # ---- 1) quali stream ci sono
     print("cerco gli stream LSL (3 s)...")
     tutti = resolve_streams(wait_time=3.0)
     if not tutti:
@@ -36,7 +48,7 @@ def main() -> int:
         return 1
     info = eeg[0]
 
-
+    # ---- 2) i canali (la descrizione completa si legge dall'inlet)
     inlet = StreamInlet(info)
     labels = channel_labels(inlet.info(timeout=5.0))
     print(f"\nstream scelto: '{info.name()}'")
@@ -59,7 +71,7 @@ def main() -> int:
         print("ok: ci sono COUNTER e i 14 canali dell'EPOC X")
         i_counter, i_af3, i_af4 = indice("COUNTER"), indice("AF3"), indice("AF4")
 
-
+    # ---- 3) ascolto
     print(f"\nascolto per {arg.secondi:g} s...")
     inlet.open_stream(timeout=5.0)
     contatori, arrivi, frontali = [], [], []
@@ -78,12 +90,12 @@ def main() -> int:
     durata = arrivi[-1] - arrivi[0]
     print(f"campioni ricevuti: {len(contatori)} in {durata:.1f} s -> {len(contatori) / durata:.1f} Hz "
           f"(dichiarati {info.nominal_srate():g})")
-
+    # a blocchi? quanti campioni arrivano entro 1 ms dal precedente
     insieme = sum(1 for a, b in zip(arrivi, arrivi[1:]) if b - a < 0.001)
     print(f"arrivano insieme al precedente: {insieme * 100 / len(arrivi):.0f}% dei campioni "
           f"({'a blocchi' if insieme > len(arrivi) / 2 else 'quasi uno alla volta'})")
 
-
+    # ---- 4) il contatore
     lo, hi = min(contatori), max(contatori)
     passi = Counter(b - a for a, b in zip(contatori, contatori[1:]))
     ricomincia = sum(n for p, n in passi.items() if p < 0)
@@ -96,7 +108,7 @@ def main() -> int:
     else:
         print(f"MODULO da usare: {hi + 1}   ->   python apps/registra.py --modulo {hi + 1}")
 
-
+    # ---- 5) i canali frontali
     s = sorted(frontali)
     med = s[len(s) // 2]
     diff = sorted(abs(b - a) for a, b in zip(frontali, frontali[1:]))

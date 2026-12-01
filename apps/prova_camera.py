@@ -1,3 +1,13 @@
+"""Prova della camera Orbbec da sola (senza caschetto): si apre, si vede e si misura.
+
+    python apps/prova_camera.py              # 30 s, ESC per uscire prima
+    python apps/prova_camera.py --secondi 60
+
+Alla fine stampa: quanti frame, fps reali, quale tempo dei frame si usa (deve essere "hardware":
+se dice "sistema" o "arrivo" mancano i metadati di Windows, vedi LEGGIMI), la deriva della camera
+rispetto al PC e il ritardo di arrivo sopra la retta dal basso (quanto USB e driver ritardano i
+frame, e quanto variano).
+"""
 from __future__ import annotations
 
 import argparse
@@ -6,12 +16,12 @@ import sys
 
 import cv2
 
-QUI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+QUI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # la cartella versione_3
 sys.path.insert(0, QUI)
 
-from ev_sync.clock import local_clock
-from ev_sync.clock_mapper import ClockMapper
-from ev_sync.orbbec_source import OrbbecSource
+from ev_sync.clock import local_clock  # noqa: E402
+from ev_sync.clock_mapper import ClockMapper  # noqa: E402
+from ev_sync.orbbec_source import OrbbecSource  # noqa: E402
 
 
 def percentili(valori):
@@ -45,14 +55,14 @@ def main() -> int:
         if t_prec is not None:
             passi.append((f.t_camera - t_prec) * 1e3)
         t_prec = f.t_camera
-        if f.t_arrival > t_inizio + 5.0:
+        if f.t_arrival > t_inizio + 5.0:        # i primi 5 s servono alla retta per assestarsi
             ritardi.append((f.t_arrival - etichetta) * 1e3)
         if not arg.senza_finestra:
             cv2.putText(f.img, f"frame {f.id}", (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 0), 2)
             cv2.imshow("prova camera (ESC per uscire)", f.img)
             if cv2.waitKey(1) == 27:
                 break
-    nome = cam.name()
+    nome = cam.name()               # dopo i frame: contiene anche il tempo usato
     cam.close()
     if not arg.senza_finestra:
         cv2.destroyAllWindows()
