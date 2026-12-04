@@ -1,10 +1,9 @@
-"""Controllo del caschetto prima di registrare (da usare la prima volta con l'EPOC X vero).
+"""Controllo del caschetto prima di registrare.
 
 Cerca gli stream LSL, ascolta quello EEG per qualche secondo e dice:
   - nome, frequenza dichiarata e canali dello stream (servono COUNTER e i 14 canali dell'EPOC X);
   - la frequenza misurata e quanti campioni arrivano insieme (a blocchi o uno alla volta);
-  - il contatore: valore minimo e massimo, di quanto avanza, e quindi il MODULO da usare
-    con registra.py (--modulo);
+  - il contatore: valore minimo e massimo e di quanto avanza (EPOC X: da 0 a 255, di 1 alla volta);
   - il livello e il rumore dei canali frontali AF3/AF4 (quelli che vedono gli occhi).
 
     python apps/controlla_caschetto.py              # 10 secondi
@@ -17,20 +16,19 @@ import os
 import sys
 from collections import Counter
 
-QUI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, QUI)
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from pylsl import StreamInlet, resolve_streams  # noqa: E402
 
 from ev_sync.clock import local_clock  # noqa: E402
 from ev_sync.eeg_source import channel_labels  # noqa: E402
+from ev_sync.packet_timer import PacketTimerConfig  # noqa: E402
 from ev_sync.types import EPOC_CHANNELS  # noqa: E402
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Controllo dello stream LSL del caschetto.")
     ap.add_argument("--secondi", type=float, default=10.0, help="quanto ascoltare")
-    ap.add_argument("--stream", default="EEG", help="tipo dello stream da controllare")
     arg = ap.parse_args()
 
     # ---- 1) quali stream ci sono
@@ -42,9 +40,9 @@ def main() -> int:
     for s in tutti:
         print(f"  - '{s.name()}'  tipo {s.type()}  {s.channel_count()} canali  {s.nominal_srate():g} Hz"
               f"  id '{s.source_id()}'")
-    eeg = [s for s in tutti if s.type() == arg.stream]
+    eeg = [s for s in tutti if s.type() == "EEG"]
     if not eeg:
-        print(f"nessuno stream di tipo '{arg.stream}' (prova --stream con uno dei tipi sopra)")
+        print("nessuno stream di tipo 'EEG': in EmotivPRO, Lab Streaming Layer -> Data stream = EEG")
         return 1
     info = eeg[0]
 
@@ -104,9 +102,12 @@ def main() -> int:
     if passi.most_common(1)[0][0] != 1:
         print("ATTENZIONE: il contatore non avanza di 1 a ogni campione: va capito prima di registrare")
     elif ricomincia == 0:
-        print("il contatore non ha mai ricominciato: ascolta piu' a lungo (--secondi 30) per sapere il modulo")
+        print("il contatore non ha mai ricominciato: ascolta piu' a lungo (--secondi 30)")
+    elif hi + 1 != PacketTimerConfig.modulus:
+        print(f"ATTENZIONE: il contatore va da 0 a {hi}, il programma si aspetta 0-{PacketTimerConfig.modulus - 1}: "
+              "cambia modulus in ev_sync/packet_timer.py")
     else:
-        print(f"MODULO da usare: {hi + 1}   ->   python apps/registra.py --modulo {hi + 1}")
+        print(f"contatore come atteso (0-{hi})")
 
     # ---- 5) i canali frontali
     s = sorted(frontali)

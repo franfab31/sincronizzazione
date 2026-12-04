@@ -4,7 +4,7 @@
     python apps/prova_camera.py --secondi 60
 
 Alla fine stampa: quanti frame, fps reali, quale tempo dei frame si usa (deve essere "hardware":
-se dice "sistema" o "arrivo" mancano i metadati di Windows, vedi LEGGIMI), la deriva della camera
+se dice "sistema" o "arrivo" mancano i metadati di Windows, vedi README), la deriva della camera
 rispetto al PC e il ritardo di arrivo sopra la retta dal basso (quanto USB e driver ritardano i
 frame, e quanto variano).
 """
@@ -16,8 +16,7 @@ import sys
 
 import cv2
 
-QUI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # la cartella versione_3
-sys.path.insert(0, QUI)
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from ev_sync.clock import local_clock  # noqa: E402
 from ev_sync.clock_mapper import ClockMapper  # noqa: E402
@@ -32,7 +31,6 @@ def percentili(valori):
 def main() -> int:
     ap = argparse.ArgumentParser(description="Prova della camera Orbbec Gemini 335.")
     ap.add_argument("--secondi", type=float, default=30.0, help="durata della prova")
-    ap.add_argument("--senza-finestra", action="store_true", help="non mostrare l'immagine")
     arg = ap.parse_args()
 
     cam = OrbbecSource(640, 480, 30.0)
@@ -57,15 +55,13 @@ def main() -> int:
         t_prec = f.t_camera
         if f.t_arrival > t_inizio + 5.0:        # i primi 5 s servono alla retta per assestarsi
             ritardi.append((f.t_arrival - etichetta) * 1e3)
-        if not arg.senza_finestra:
-            cv2.putText(f.img, f"frame {f.id}", (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 0), 2)
-            cv2.imshow("prova camera (ESC per uscire)", f.img)
-            if cv2.waitKey(1) == 27:
-                break
+        cv2.putText(f.img, f"frame {f.id}", (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 0), 2)
+        cv2.imshow("prova camera (ESC per uscire)", f.img)
+        if cv2.waitKey(1) == 27:
+            break
     nome = cam.name()               # dopo i frame: contiene anche il tempo usato
     cam.close()
-    if not arg.senza_finestra:
-        cv2.destroyAllWindows()
+    cv2.destroyAllWindows()
 
     print(f"\ncamera: {nome}")
     if len(arrivi) < 2:

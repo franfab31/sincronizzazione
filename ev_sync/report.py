@@ -8,7 +8,7 @@ piu' ripido. Con un allineamento perfetto la differenza e' 0.
 
 Le 4 chiusure del GESTO hanno fissato l'offset (errore ~0 per costruzione): si elencano ma non contano.
 Contano le chiusure fatte dopo, in particolare quelle dopo i bip di controllo (controlli.csv,
-registra.py --controlli-ogni-min).
+registra.py --controlli).
 
 Le metriche (r["metriche"]):
   offset   errore residuo EEG - video: mediana degli errori [ms] (0 = offset giusto)
@@ -257,7 +257,7 @@ def analyze(folder: str, tolerance_ms: float = 100.0) -> dict:
 
 
 def deriva_gruppi(contr: dict) -> float | None:
-    """Con i gruppi periodici (--controlli-ogni-min): mediana dell'ultimo gruppo meno quella del primo."""
+    """Con i gruppi periodici (--controlli): mediana dell'ultimo gruppo meno quella del primo."""
     g = sorted((v["t_s"], v["chiusure"]["mediana"]) for v in contr.values()
                if v.get("chiusure") and v.get("t_s") is not None)
     return g[-1][1] - g[0][1] if len(g) >= 2 else None

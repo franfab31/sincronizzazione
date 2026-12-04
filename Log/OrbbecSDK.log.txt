@@ -1,0 +1,565 @@
+[12/04 10:21:24.801922][info][10752][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/04 10:21:24.822383][info][10752][DeviceManager.cpp:25] Current found device(s): (1)
+[12/04 10:21:24.822387][info][10752][DeviceManager.cpp:34] 	- Name: Gemini 335, PID: 0x0800, SN/ID: CP0E163000DR, Connection: USB3.2
+[12/04 10:21:24.822394][info][10752][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/04 10:21:25.843308][info][10752][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/04 10:21:25.843346][info][10752][DeviceManager.cpp:34] 	- Name: Gemini 335, PID: 0x0800, SN/ID: CP0E163000DR, Connection: USB3.2
+[12/04 10:21:26.874648][info][10752][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/04 10:21:26.889912][info][10752][DeviceManager.cpp:25] Current found device(s): (1)
+[12/04 10:21:26.889916][info][10752][DeviceManager.cpp:34] 	- Name: Gemini 335, PID: 0x0800, SN/ID: CP0E163000DR, Connection: USB3.2
+[12/04 10:21:26.889917][info][10752][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/04 10:21:27.930399][info][10752][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/04 10:21:27.930438][info][10752][DeviceManager.cpp:34] 	- Name: Gemini 335, PID: 0x0800, SN/ID: CP0E163000DR, Connection: USB3.2
+[12/04 10:21:27.941927][info][10752][G330Device.cpp:660] UVCAutoRebootOnFault=true for device: Gemini 335
+[12/04 10:21:28.090191][info][10752][DeviceBase.cpp:833] key: AppSlot,value:1
+[12/04 10:21:28.090196][info][10752][DeviceBase.cpp:833] key: HwType,value:R1
+[12/04 10:21:28.090197][info][10752][DeviceBase.cpp:833] key: HwVer,value:V1.1
+[12/04 10:21:28.090198][info][10752][DeviceBase.cpp:833] key: IspFwVer,value:20260620
+[12/04 10:21:28.090198][info][10752][DeviceBase.cpp:833] key: IspNeedVer,value:20250930
+[12/04 10:21:28.090199][info][10752][DeviceBase.cpp:833] key: PresetVer,value:3.0.7
+[12/04 10:21:28.326949][warning][10752][PropertyServer.cpp:55] [CP0E163000DR] Property not found to register callback, propertyId: 277
+[12/04 10:21:28.328035][warning][10752][PropertyConfigHandler.hpp:53] Unsupported property '223', skipping getting, return nullvalue
+[12/04 10:21:28.360841][warning][10752][PropertyConfigHandler.hpp:95] Exporting property '190' while stream is not active; the value may differ from what will be applied after streaming starts
+[12/04 10:21:28.364496][warning][10752][PresetHandler.cpp:337] Exporting ROI property '1061' while stream is not active; the value may differ from what will be applied after streaming starts
+[12/04 10:21:28.366176][warning][10752][PresetHandler.cpp:710] Exporting disparity search properties while stream is not active; the values may differ from what will be applied after streaming starts
+[12/04 10:21:28.553645][warning][10752][PropertyConfigHandler.hpp:95] Exporting property '189' while stream is not active; the value may differ from what will be applied after streaming starts
+[12/04 10:21:28.557004][warning][10752][PropertyConfigHandler.hpp:53] Unsupported property '277', skipping getting, return nullvalue
+[12/04 10:21:28.557834][warning][10752][PresetHandler.cpp:337] Exporting ROI property '1060' while stream is not active; the value may differ from what will be applied after streaming starts
+[12/04 10:21:28.558021][info][10752][DeviceManager.cpp:200] Device created successfully! Name: Gemini 335, PID: 0x0800, SN/ID: CP0E163000DR FW: 1.8.10
+[12/04 10:21:28.558060][info][10752][Pipeline.cpp:54] [CP0E163000DR] Pipeline created with device: {name: Gemini 335, sn: CP0E163000DR}, @0x1B221A6E130
+[12/04 10:21:28.558300][info][10752][Pipeline.cpp:228] [CP0E163000DR] Check and set config done!
+[12/04 10:21:28.558685][info][10752][Pipeline.cpp:266] [CP0E163000DR] Try to start streams!
+[12/04 10:21:28.558697][info][10752][VideoSensor.cpp:62] [CP0E163000DR] Try to start stream: {type: Color, format: RGB, width: 640, height: 480, fps: 30}
+[12/04 10:21:28.558710][info][10752][SensorBase.cpp:224] [CP0E163000DR] Stream state changed from STOPPED to STARTING@Color
+[12/04 10:21:28.558723][info][10752][VideoSensor.cpp:131] [CP0E163000DR] Start backend stream: {type: Color, format: YUYV, width: 640, height: 480, fps: 30}
+[12/04 10:21:28.564354][info][10752][Pipeline.cpp:293] [CP0E163000DR] Start streams done!
+[12/04 10:21:28.564357][info][10752][Pipeline.cpp:250] [CP0E163000DR] Pipeline start done!
+[12/04 10:21:28.678401][warning][10752][Pipeline.cpp:335] [CP0E163000DR] Wait for frame timeout, you can try to increase the wait time! current timeout=100
+[12/04 10:21:29.162597][info][15400][SensorBase.cpp:224] [CP0E163000DR] Stream state changed from STARTING to STREAMING@Color
+[12/04 10:21:31.781091][warning][9092][Pipeline.cpp:335] [CP0E163000DR] Wait for frame timeout, you can try to increase the wait time! current timeout=100 [**4 logs in 3102ms, last: 10:21:29.083195**]
+[12/04 10:21:34.167041][info][15400][VideoSensor.cpp:181] [CP0E163000DR] Color backend frame callback, frameRate=30.175858fps
+[12/04 10:21:34.168265][info][30420][SensorBase.cpp:415] [CP0E163000DR] Color Streaming... frameRate=30.187925fps
+[12/04 10:21:39.173220][info][15400][VideoSensor.cpp:181] [CP0E163000DR] Color backend frame callback, frameRate=29.964043fps
+[12/04 10:21:39.174736][info][30420][SensorBase.cpp:415] [CP0E163000DR] Color Streaming... frameRate=29.964043fps
+[12/04 10:21:44.178989][info][15400][VideoSensor.cpp:181] [CP0E163000DR] Color backend frame callback, frameRate=29.964043fps
+[12/04 10:21:44.180676][info][30420][SensorBase.cpp:415] [CP0E163000DR] Color Streaming... frameRate=29.964043fps
+[12/04 10:21:49.184692][info][15400][VideoSensor.cpp:181] [CP0E163000DR] Color backend frame callback, frameRate=29.964043fps
+[12/04 10:21:49.186318][info][30420][SensorBase.cpp:415] [CP0E163000DR] Color Streaming... frameRate=29.964043fps
+[12/04 10:21:54.190836][info][15400][VideoSensor.cpp:181] [CP0E163000DR] Color backend frame callback, frameRate=29.964043fps
+[12/04 10:21:54.192293][info][30420][SensorBase.cpp:415] [CP0E163000DR] Color Streaming... frameRate=29.964043fps
+[12/04 10:21:59.196813][info][15400][VideoSensor.cpp:181] [CP0E163000DR] Color backend frame callback, frameRate=29.964043fps
+[12/04 10:21:59.198871][info][30420][SensorBase.cpp:415] [CP0E163000DR] Color Streaming... frameRate=29.964043fps
+[12/04 10:22:04.202275][info][15400][VideoSensor.cpp:181] [CP0E163000DR] Color backend frame callback, frameRate=29.964043fps
+[12/04 10:22:04.203137][info][30420][SensorBase.cpp:415] [CP0E163000DR] Color Streaming... frameRate=29.976019fps
+[12/04 10:22:09.208615][info][15400][VideoSensor.cpp:181] [CP0E163000DR] Color backend frame callback, frameRate=29.964043fps
+[12/04 10:22:09.210883][info][30420][SensorBase.cpp:415] [CP0E163000DR] Color Streaming... frameRate=29.952078fps
+[12/04 10:22:14.214381][info][15400][VideoSensor.cpp:181] [CP0E163000DR] Color backend frame callback, frameRate=29.964043fps
+[12/04 10:22:14.215573][info][30420][SensorBase.cpp:415] [CP0E163000DR] Color Streaming... frameRate=29.970030fps
+[12/04 10:22:18.120066][warning][30420][Pipeline.cpp:324] [CP0E163000DR] Output frameset queue is full, drop oldest frameset!
+[12/04 10:22:19.220142][info][15400][VideoSensor.cpp:181] [CP0E163000DR] Color backend frame callback, frameRate=29.970030fps
+[12/04 10:22:19.221525][info][30420][SensorBase.cpp:415] [CP0E163000DR] Color Streaming... frameRate=29.964043fps
+[12/04 10:22:19.784896][info][10752][Pipeline.cpp:367] [CP0E163000DR] Try to stop pipeline!
+[12/04 10:22:19.784912][info][10752][Pipeline.cpp:343] [CP0E163000DR] Try to stop streams!
+[12/04 10:22:19.784924][info][10752][SensorBase.cpp:224] [CP0E163000DR] Stream state changed from STREAMING to STOPPING@Color
+[12/04 10:22:19.823491][info][10752][SensorBase.cpp:224] [CP0E163000DR] Stream state changed from STOPPING to STOPPED@Color
+[12/04 10:22:19.823779][info][10752][Pipeline.cpp:357] [CP0E163000DR] Sensor stream stopped, sensorType=Color
+[12/04 10:22:19.823782][info][10752][Pipeline.cpp:363] [CP0E163000DR] Stop streams done!
+[12/04 10:22:19.824232][info][10752][Pipeline.cpp:393] [CP0E163000DR] Stop pipeline done!
+[12/04 10:22:19.824267][info][10752][Pipeline.cpp:65] [CP0E163000DR] Pipeline destroyed! @0x1B221A6E130
+[12/04 10:22:19.824397][info][10752][SensorBase.cpp:61] [CP0E163000DR] SensorBase is destroyed
+[12/04 10:22:19.824453][info][10752][SensorBase.cpp:61] [CP0E163000DR] SensorBase is destroyed
+[12/04 10:22:19.829890][warning][9224][Pipeline.cpp:324] [CP0E163000DR] Output frameset queue is full, drop oldest frameset! [**49 logs in 1709ms, last: 10:22:19.754871**]
+[12/04 10:22:24.045047][info][10752][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/04 10:22:24.064158][info][10752][DeviceManager.cpp:25] Current found device(s): (1)
+[12/04 10:22:24.064162][info][10752][DeviceManager.cpp:34] 	- Name: Gemini 335, PID: 0x0800, SN/ID: CP0E163000DR, Connection: USB3.2
+[12/04 10:22:24.064165][info][10752][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/04 10:22:25.086896][info][10752][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/04 10:22:25.086926][info][10752][DeviceManager.cpp:34] 	- Name: Gemini 335, PID: 0x0800, SN/ID: CP0E163000DR, Connection: USB3.2
+[12/04 10:22:26.112448][info][10752][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/04 10:22:26.131058][info][10752][DeviceManager.cpp:25] Current found device(s): (1)
+[12/04 10:22:26.131063][info][10752][DeviceManager.cpp:34] 	- Name: Gemini 335, PID: 0x0800, SN/ID: CP0E163000DR, Connection: USB3.2
+[12/04 10:22:26.131065][info][10752][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/04 10:22:27.153182][info][10752][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/04 10:22:27.153201][info][10752][DeviceManager.cpp:34] 	- Name: Gemini 335, PID: 0x0800, SN/ID: CP0E163000DR, Connection: USB3.2
+[12/04 10:22:27.158996][info][10752][G330Device.cpp:660] UVCAutoRebootOnFault=true for device: Gemini 335
+[12/04 10:22:27.184558][info][10752][DeviceBase.cpp:833] key: AppSlot,value:1
+[12/04 10:22:27.184564][info][10752][DeviceBase.cpp:833] key: HwType,value:R1
+[12/04 10:22:27.184564][info][10752][DeviceBase.cpp:833] key: HwVer,value:V1.1
+[12/04 10:22:27.184565][info][10752][DeviceBase.cpp:833] key: IspFwVer,value:20260620
+[12/04 10:22:27.184566][info][10752][DeviceBase.cpp:833] key: IspNeedVer,value:20250930
+[12/04 10:22:27.184566][info][10752][DeviceBase.cpp:833] key: PresetVer,value:3.0.7
+[12/04 10:22:27.352268][warning][10752][PropertyServer.cpp:55] [CP0E163000DR] Property not found to register callback, propertyId: 277
+[12/04 10:22:27.352682][warning][10752][PropertyConfigHandler.hpp:53] Unsupported property '223', skipping getting, return nullvalue
+[12/04 10:22:27.380930][warning][10752][PropertyConfigHandler.hpp:95] Exporting property '190' while stream is not active; the value may differ from what will be applied after streaming starts
+[12/04 10:22:27.384840][warning][10752][PresetHandler.cpp:337] Exporting ROI property '1061' while stream is not active; the value may differ from what will be applied after streaming starts
+[12/04 10:22:27.386633][warning][10752][PresetHandler.cpp:710] Exporting disparity search properties while stream is not active; the values may differ from what will be applied after streaming starts
+[12/04 10:22:27.720608][warning][10752][PropertyConfigHandler.hpp:95] Exporting property '189' while stream is not active; the value may differ from what will be applied after streaming starts
+[12/04 10:22:27.724013][warning][10752][PropertyConfigHandler.hpp:53] Unsupported property '277', skipping getting, return nullvalue
+[12/04 10:22:27.724917][warning][10752][PresetHandler.cpp:337] Exporting ROI property '1060' while stream is not active; the value may differ from what will be applied after streaming starts
+[12/04 10:22:27.725098][info][10752][DeviceManager.cpp:200] Device created successfully! Name: Gemini 335, PID: 0x0800, SN/ID: CP0E163000DR FW: 1.8.10
+[12/04 10:22:27.725119][info][10752][Pipeline.cpp:54] [CP0E163000DR] Pipeline created with device: {name: Gemini 335, sn: CP0E163000DR}, @0x1B223B2D510
+[12/04 10:22:27.725347][info][10752][Pipeline.cpp:228] [CP0E163000DR] Check and set config done!
+[12/04 10:22:27.725767][info][10752][Pipeline.cpp:266] [CP0E163000DR] Try to start streams!
+[12/04 10:22:27.725777][info][10752][VideoSensor.cpp:62] [CP0E163000DR] Try to start stream: {type: Color, format: RGB, width: 640, height: 480, fps: 30}
+[12/04 10:22:27.725785][info][10752][SensorBase.cpp:224] [CP0E163000DR] Stream state changed from STOPPED to STARTING@Color
+[12/04 10:22:27.725791][info][10752][VideoSensor.cpp:131] [CP0E163000DR] Start backend stream: {type: Color, format: YUYV, width: 640, height: 480, fps: 30}
+[12/04 10:22:27.729902][info][10752][Pipeline.cpp:293] [CP0E163000DR] Start streams done!
+[12/04 10:22:27.729904][info][10752][Pipeline.cpp:250] [CP0E163000DR] Pipeline start done!
+[12/04 10:22:27.842716][warning][10752][Pipeline.cpp:335] [CP0E163000DR] Wait for frame timeout, you can try to increase the wait time! current timeout=100
+[12/04 10:22:28.326969][info][30320][SensorBase.cpp:224] [CP0E163000DR] Stream state changed from STARTING to STREAMING@Color
+[12/04 10:22:30.943612][warning][15804][Pipeline.cpp:335] [CP0E163000DR] Wait for frame timeout, you can try to increase the wait time! current timeout=100 [**4 logs in 3100ms, last: 10:22:28.245694**]
+[12/04 10:22:33.333247][info][30320][VideoSensor.cpp:181] [CP0E163000DR] Color backend frame callback, frameRate=30.157780fps
+[12/04 10:22:33.334310][info][21468][SensorBase.cpp:415] [CP0E163000DR] Color Streaming... frameRate=30.163803fps
+[12/04 10:22:38.338419][info][30320][VideoSensor.cpp:181] [CP0E163000DR] Color backend frame callback, frameRate=29.970030fps
+[12/04 10:22:38.339314][info][21468][SensorBase.cpp:415] [CP0E163000DR] Color Streaming... frameRate=29.970030fps
+[12/04 10:22:43.344287][info][30320][VideoSensor.cpp:181] [CP0E163000DR] Color backend frame callback, frameRate=29.964043fps
+[12/04 10:22:43.345105][info][21468][SensorBase.cpp:415] [CP0E163000DR] Color Streaming... frameRate=29.970030fps
+[12/04 10:22:48.350625][info][30320][VideoSensor.cpp:181] [CP0E163000DR] Color backend frame callback, frameRate=29.964043fps
+[12/04 10:22:48.353057][info][21468][SensorBase.cpp:415] [CP0E163000DR] Color Streaming... frameRate=29.952078fps
+[12/04 10:22:53.356420][info][30320][VideoSensor.cpp:181] [CP0E163000DR] Color backend frame callback, frameRate=29.964043fps
+[12/04 10:22:53.357596][info][21468][SensorBase.cpp:415] [CP0E163000DR] Color Streaming... frameRate=29.970030fps
+[12/04 10:22:58.362192][info][30320][VideoSensor.cpp:181] [CP0E163000DR] Color backend frame callback, frameRate=29.970030fps
+[12/04 10:22:58.363981][info][21468][SensorBase.cpp:415] [CP0E163000DR] Color Streaming... frameRate=29.964043fps
+[12/04 10:23:03.368103][info][30320][VideoSensor.cpp:181] [CP0E163000DR] Color backend frame callback, frameRate=29.964043fps
+[12/04 10:23:03.369191][info][21468][SensorBase.cpp:415] [CP0E163000DR] Color Streaming... frameRate=29.970030fps
+[12/04 10:23:08.373889][info][30320][VideoSensor.cpp:181] [CP0E163000DR] Color backend frame callback, frameRate=29.964043fps
+[12/04 10:23:08.374801][info][21468][SensorBase.cpp:415] [CP0E163000DR] Color Streaming... frameRate=29.964043fps
+[12/04 10:23:13.379860][info][30320][VideoSensor.cpp:181] [CP0E163000DR] Color backend frame callback, frameRate=29.964043fps
+[12/04 10:23:13.381175][info][21468][SensorBase.cpp:415] [CP0E163000DR] Color Streaming... frameRate=29.964043fps
+[12/04 10:23:15.277441][info][30608][DeviceManager.cpp:354] Device changed! removed: 1, added: 0
+[12/04 10:23:15.277459][warning][30608][DeviceBase.cpp:223] Device is deactivated or disconnected while there are still sensors streaming!
+[12/04 10:23:15.282670][info][30608][SensorBase.cpp:61] [CP0E163000DR] SensorBase is destroyed
+[12/04 10:23:15.282817][info][30608][DeviceManager.cpp:25] Removed device(s) list: (1)
+[12/04 10:23:15.282819][info][30608][DeviceManager.cpp:34] 	- Name: Gemini 335, PID: 0x0800, SN/ID: CP0E163000DR, Connection: USB3.2
+[12/04 10:23:15.282821][info][30608][DeviceManager.cpp:25] Current device(s) list: (0)
+[12/04 10:23:15.358782][warning][10752][Pipeline.cpp:335] [CP0E163000DR] Wait for frame timeout, you can try to increase the wait time! current timeout=100
+[12/04 10:23:18.363173][warning][29216][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: DeviceBase.cpp(397)
+ - msg: Device is deactivated/disconnected! DeviceComponentId:0
+ - type: WRONG_API_CALL_SEQUENCE
+ - status: 108
+[12/04 10:23:18.460341][warning][26592][Pipeline.cpp:335] [CP0E163000DR] Wait for frame timeout, you can try to increase the wait time! current timeout=100 [**29 logs in 3101ms, last: 10:23:18.278002**]
+[12/04 10:23:18.463324][warning][29216][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: DeviceBase.cpp(397)
+ - msg: Device is deactivated/disconnected! DeviceComponentId:0
+ - type: WRONG_API_CALL_SEQUENCE
+ - status: 108
+[12/04 10:23:18.564176][warning][29216][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: DeviceBase.cpp(397)
+ - msg: Device is deactivated/disconnected! DeviceComponentId:0
+ - type: WRONG_API_CALL_SEQUENCE
+ - status: 108
+[12/04 10:23:18.665191][warning][29216][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: DeviceBase.cpp(397)
+ - msg: Device is deactivated/disconnected! DeviceComponentId:0
+ - type: WRONG_API_CALL_SEQUENCE
+ - status: 108
+[12/04 10:23:18.766390][warning][29216][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: DeviceBase.cpp(397)
+ - msg: Device is deactivated/disconnected! DeviceComponentId:0
+ - type: WRONG_API_CALL_SEQUENCE
+ - status: 108
+[12/04 10:23:18.866908][warning][29216][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: DeviceBase.cpp(397)
+ - msg: Device is deactivated/disconnected! DeviceComponentId:0
+ - type: WRONG_API_CALL_SEQUENCE
+ - status: 108
+[12/04 10:23:19.178801][info][32600][DeviceManager.cpp:354] Device changed! removed: 0, added: 1
+[12/04 10:23:19.178814][info][32600][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/04 10:23:19.178816][info][32600][DeviceManager.cpp:34] 	- Name: Gemini 335, PID: 0x0800, SN/ID: CP0E163000DR, Connection: USB3.2
+[12/04 10:23:20.301478][info][10752][Pipeline.cpp:367] [CP0E163000DR] Try to stop pipeline!
+[12/04 10:23:20.301520][info][10752][SensorBase.cpp:224] [CP0E163000DR] Stream state changed from STREAMING to STOPPING@Color
+[12/04 10:23:20.302775][error][10752][WinHelpers.cpp:83] streamReader_->Flush(index) returned: HResult 0xc00d3ea2: "The video recording device is no longer present."
+[12/04 10:23:20.302855][warning][10752][ObException.cpp:32] A unrecoverable_exception has occurred!
+ - where: WinHelpers.cpp(84)
+ - msg: streamReader_->Flush(index) returned: HResult 0xc00d3ea2: "The video recording device is no longer present."
+ - type: PLATFORM
+ - status: 1
+[12/04 10:23:20.302909][warning][10752][WmfUvcDevicePort.cpp:1057] Execute failure! A libobsensor_exception has occurred!
+ - where: WmfUvcDevicePort.cpp(1057):libobsensor::WmfUvcDevicePort::stopStream
+ - msg: streamReader_->Flush(index) returned: HResult 0xc00d3ea2: "The video recording device is no longer present."
+ - type: class libobsensor::unrecoverable_exception
+ - status: 1
+[12/04 10:23:20.303021][warning][10752][VideoSensor.cpp:286] [CP0E163000DR] Failed to stop video stream port: streamReader_->Flush(index) returned: HResult 0xc00d3ea2: "The video recording device is no longer present."
+[12/04 10:23:20.303029][warning][10752][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: DeviceBase.cpp(397)
+ - msg: Device is deactivated/disconnected! DeviceComponentId:0
+ - type: WRONG_API_CALL_SEQUENCE
+ - status: 108
+[12/04 10:23:20.303038][warning][10752][VideoSensor.cpp:293] [CP0E163000DR] Failed to send stop stream vendor command: Device is deactivated/disconnected! DeviceComponentId:0
+[12/04 10:23:20.303044][info][10752][SensorBase.cpp:224] [CP0E163000DR] Stream state changed from STOPPING to STOPPED@Color
+[12/04 10:23:20.303439][info][10752][SensorBase.cpp:61] [CP0E163000DR] SensorBase is destroyed
+[12/04 10:23:20.303569][info][10752][Pipeline.cpp:343] [CP0E163000DR] Try to stop streams!
+[12/04 10:23:20.303576][warning][10752][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: DeviceBase.cpp(397)
+ - msg: Device is deactivated/disconnected! DeviceComponentId:6
+ - type: WRONG_API_CALL_SEQUENCE
+ - status: 108
+[12/04 10:23:20.303744][info][10752][Pipeline.cpp:367] [CP0E163000DR] Try to stop pipeline!
+[12/04 10:23:20.303753][info][10752][Pipeline.cpp:343] [CP0E163000DR] Try to stop streams!
+[12/04 10:23:20.303757][warning][10752][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: DeviceBase.cpp(397)
+ - msg: Device is deactivated/disconnected! DeviceComponentId:6
+ - type: WRONG_API_CALL_SEQUENCE
+ - status: 108
+[12/04 10:23:20.303849][info][10752][Pipeline.cpp:367] [CP0E163000DR] Try to stop pipeline!
+[12/04 10:23:20.303858][info][10752][Pipeline.cpp:343] [CP0E163000DR] Try to stop streams!
+[12/04 10:23:20.303866][warning][10752][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: DeviceBase.cpp(397)
+ - msg: Device is deactivated/disconnected! DeviceComponentId:6
+ - type: WRONG_API_CALL_SEQUENCE
+ - status: 108
+[12/04 10:23:20.303908][warning][10752][Pipeline.cpp:61] [CP0E163000DR] Execute failure! A libobsensor_exception has occurred!
+ - where: Pipeline.cpp(61):libobsensor::Pipeline::~Pipeline
+ - msg: Device is deactivated/disconnected! DeviceComponentId:6
+ - type: class libobsensor::recoverable_exception
+ - status: 108
+[12/04 10:23:20.303914][info][10752][Pipeline.cpp:65] [CP0E163000DR] Pipeline destroyed! @0x1B223B2D510
+[12/04 10:23:20.924244][info][10752][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/04 10:23:20.943251][info][10752][DeviceManager.cpp:25] Current found device(s): (1)
+[12/04 10:23:20.943256][info][10752][DeviceManager.cpp:34] 	- Name: Gemini 335, PID: 0x0800, SN/ID: CP0E163000DR, Connection: USB3.2
+[12/04 10:23:20.943258][info][10752][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/04 10:23:21.964233][info][10752][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/04 10:23:21.964253][info][10752][DeviceManager.cpp:34] 	- Name: Gemini 335, PID: 0x0800, SN/ID: CP0E163000DR, Connection: USB3.2
+[12/04 10:23:22.999263][info][10752][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/04 10:23:23.015408][info][10752][DeviceManager.cpp:25] Current found device(s): (1)
+[12/04 10:23:23.015412][info][10752][DeviceManager.cpp:34] 	- Name: Gemini 335, PID: 0x0800, SN/ID: CP0E163000DR, Connection: USB3.2
+[12/04 10:23:23.015414][info][10752][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/04 10:23:24.039446][info][10752][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/04 10:23:24.039462][info][10752][DeviceManager.cpp:34] 	- Name: Gemini 335, PID: 0x0800, SN/ID: CP0E163000DR, Connection: USB3.2
+[12/04 10:23:24.045243][info][10752][G330Device.cpp:660] UVCAutoRebootOnFault=true for device: Gemini 335
+[12/04 10:23:24.069565][info][10752][DeviceBase.cpp:833] key: AppSlot,value:1
+[12/04 10:23:24.069568][info][10752][DeviceBase.cpp:833] key: HwType,value:R1
+[12/04 10:23:24.069569][info][10752][DeviceBase.cpp:833] key: HwVer,value:V1.1
+[12/04 10:23:24.069570][info][10752][DeviceBase.cpp:833] key: IspFwVer,value:20260620
+[12/04 10:23:24.069570][info][10752][DeviceBase.cpp:833] key: IspNeedVer,value:20250930
+[12/04 10:23:24.069571][info][10752][DeviceBase.cpp:833] key: PresetVer,value:3.0.7
+[12/04 10:23:24.240169][warning][10752][PropertyServer.cpp:55] [CP0E163000DR] Property not found to register callback, propertyId: 277
+[12/04 10:23:24.240614][warning][10752][PropertyConfigHandler.hpp:53] Unsupported property '223', skipping getting, return nullvalue
+[12/04 10:23:24.267719][warning][10752][PropertyConfigHandler.hpp:95] Exporting property '190' while stream is not active; the value may differ from what will be applied after streaming starts
+[12/04 10:23:24.272726][warning][10752][PresetHandler.cpp:337] Exporting ROI property '1061' while stream is not active; the value may differ from what will be applied after streaming starts
+[12/04 10:23:24.275001][warning][10752][PresetHandler.cpp:710] Exporting disparity search properties while stream is not active; the values may differ from what will be applied after streaming starts
+[12/04 10:23:24.598335][warning][10752][PropertyConfigHandler.hpp:95] Exporting property '189' while stream is not active; the value may differ from what will be applied after streaming starts
+[12/04 10:23:24.601983][warning][10752][PropertyConfigHandler.hpp:53] Unsupported property '277', skipping getting, return nullvalue
+[12/04 10:23:24.602792][warning][10752][PresetHandler.cpp:337] Exporting ROI property '1060' while stream is not active; the value may differ from what will be applied after streaming starts
+[12/04 10:23:24.602956][info][10752][DeviceManager.cpp:200] Device created successfully! Name: Gemini 335, PID: 0x0800, SN/ID: CP0E163000DR FW: 1.8.10
+[12/04 10:23:24.602976][info][10752][Pipeline.cpp:54] [CP0E163000DR] Pipeline created with device: {name: Gemini 335, sn: CP0E163000DR}, @0x1B21F935F80
+[12/04 10:23:24.603176][info][10752][Pipeline.cpp:228] [CP0E163000DR] Check and set config done!
+[12/04 10:23:24.603497][info][10752][Pipeline.cpp:266] [CP0E163000DR] Try to start streams!
+[12/04 10:23:24.603508][info][10752][VideoSensor.cpp:62] [CP0E163000DR] Try to start stream: {type: Color, format: RGB, width: 640, height: 480, fps: 30}
+[12/04 10:23:24.603516][info][10752][SensorBase.cpp:224] [CP0E163000DR] Stream state changed from STOPPED to STARTING@Color
+[12/04 10:23:24.603521][info][10752][VideoSensor.cpp:131] [CP0E163000DR] Start backend stream: {type: Color, format: YUYV, width: 640, height: 480, fps: 30}
+[12/04 10:23:24.607266][info][10752][Pipeline.cpp:293] [CP0E163000DR] Start streams done!
+[12/04 10:23:24.607269][info][10752][Pipeline.cpp:250] [CP0E163000DR] Pipeline start done!
+[12/04 10:23:24.719554][warning][10752][Pipeline.cpp:335] [CP0E163000DR] Wait for frame timeout, you can try to increase the wait time! current timeout=100
+[12/04 10:23:25.204867][info][24784][SensorBase.cpp:224] [CP0E163000DR] Stream state changed from STARTING to STREAMING@Color
+[12/04 10:23:27.820596][warning][20692][Pipeline.cpp:335] [CP0E163000DR] Wait for frame timeout, you can try to increase the wait time! current timeout=100 [**4 logs in 3101ms, last: 10:23:25.122856**]
+[12/04 10:23:30.209207][info][24784][VideoSensor.cpp:181] [CP0E163000DR] Color backend frame callback, frameRate=30.175858fps
+[12/04 10:23:30.210154][info][30072][SensorBase.cpp:415] [CP0E163000DR] Color Streaming... frameRate=30.193962fps
+[12/04 10:23:30.816109][info][28600][DeviceManager.cpp:354] Device changed! removed: 1, added: 0
+[12/04 10:23:30.816126][warning][28600][DeviceBase.cpp:223] Device is deactivated or disconnected while there are still sensors streaming!
+[12/04 10:23:30.822171][info][28600][SensorBase.cpp:61] [CP0E163000DR] SensorBase is destroyed
+[12/04 10:23:30.822363][info][28600][DeviceManager.cpp:25] Removed device(s) list: (1)
+[12/04 10:23:30.822368][info][28600][DeviceManager.cpp:34] 	- Name: Gemini 335, PID: 0x0800, SN/ID: CP0E163000DR, Connection: USB3.2
+[12/04 10:23:30.822381][info][28600][DeviceManager.cpp:25] Current device(s) list: (0)
+[12/04 10:23:31.235786][warning][20024][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: DeviceBase.cpp(397)
+ - msg: Device is deactivated/disconnected! DeviceComponentId:0
+ - type: WRONG_API_CALL_SEQUENCE
+ - status: 108
+[12/04 10:23:31.336289][warning][20024][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: DeviceBase.cpp(397)
+ - msg: Device is deactivated/disconnected! DeviceComponentId:0
+ - type: WRONG_API_CALL_SEQUENCE
+ - status: 108
+[12/04 10:23:31.437174][warning][20024][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: DeviceBase.cpp(397)
+ - msg: Device is deactivated/disconnected! DeviceComponentId:0
+ - type: WRONG_API_CALL_SEQUENCE
+ - status: 108
+[12/04 10:23:31.537782][warning][20024][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: DeviceBase.cpp(397)
+ - msg: Device is deactivated/disconnected! DeviceComponentId:0
+ - type: WRONG_API_CALL_SEQUENCE
+ - status: 108
+[12/04 10:23:31.638095][warning][20024][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: DeviceBase.cpp(397)
+ - msg: Device is deactivated/disconnected! DeviceComponentId:0
+ - type: WRONG_API_CALL_SEQUENCE
+ - status: 108
+[12/04 10:23:31.738550][warning][20024][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: DeviceBase.cpp(397)
+ - msg: Device is deactivated/disconnected! DeviceComponentId:0
+ - type: WRONG_API_CALL_SEQUENCE
+ - status: 108
+[12/04 10:23:32.739337][warning][20024][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: DeviceBase.cpp(397)
+ - msg: Device is deactivated/disconnected! DeviceComponentId:0
+ - type: WRONG_API_CALL_SEQUENCE
+ - status: 108
+[12/04 10:23:32.840090][warning][20024][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: DeviceBase.cpp(397)
+ - msg: Device is deactivated/disconnected! DeviceComponentId:0
+ - type: WRONG_API_CALL_SEQUENCE
+ - status: 108
+[12/04 10:23:32.940377][warning][20024][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: DeviceBase.cpp(397)
+ - msg: Device is deactivated/disconnected! DeviceComponentId:0
+ - type: WRONG_API_CALL_SEQUENCE
+ - status: 108
+[12/04 10:23:33.041297][warning][20024][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: DeviceBase.cpp(397)
+ - msg: Device is deactivated/disconnected! DeviceComponentId:0
+ - type: WRONG_API_CALL_SEQUENCE
+ - status: 108
+[12/04 10:23:33.142217][warning][20024][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: DeviceBase.cpp(397)
+ - msg: Device is deactivated/disconnected! DeviceComponentId:0
+ - type: WRONG_API_CALL_SEQUENCE
+ - status: 108
+[12/04 10:23:33.243283][warning][20024][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: DeviceBase.cpp(397)
+ - msg: Device is deactivated/disconnected! DeviceComponentId:0
+ - type: WRONG_API_CALL_SEQUENCE
+ - status: 108
+[12/04 10:23:33.808980][info][10752][Pipeline.cpp:367] [CP0E163000DR] Try to stop pipeline!
+[12/04 10:23:33.809009][info][10752][SensorBase.cpp:224] [CP0E163000DR] Stream state changed from STREAMING to STOPPING@Color
+[12/04 10:23:33.811973][warning][10752][ObException.cpp:32] A unrecoverable_exception has occurred!
+ - where: WmfUvcDevicePort.cpp(1103)
+ - msg: Camera is no longer connected!
+ - type: DEVICE_UNAVAILABLE
+ - status: 113
+[12/04 10:23:33.812017][warning][10752][VideoSensor.cpp:286] [CP0E163000DR] Failed to stop video stream port: Camera is no longer connected!
+[12/04 10:23:33.812026][warning][10752][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: DeviceBase.cpp(397)
+ - msg: Device is deactivated/disconnected! DeviceComponentId:0
+ - type: WRONG_API_CALL_SEQUENCE
+ - status: 108
+[12/04 10:23:33.812037][warning][10752][VideoSensor.cpp:293] [CP0E163000DR] Failed to send stop stream vendor command: Device is deactivated/disconnected! DeviceComponentId:0
+[12/04 10:23:33.812043][info][10752][SensorBase.cpp:224] [CP0E163000DR] Stream state changed from STOPPING to STOPPED@Color
+[12/04 10:23:33.812363][info][10752][SensorBase.cpp:61] [CP0E163000DR] SensorBase is destroyed
+[12/04 10:23:33.813378][warning][10752][ObException.cpp:32] A unrecoverable_exception has occurred!
+ - where: WmfUvcDevicePort.cpp(1103)
+ - msg: Camera is no longer connected!
+ - type: DEVICE_UNAVAILABLE
+ - status: 113
+[12/04 10:23:33.813433][warning][10752][WmfUvcDevicePort.cpp:709] Execute failure! A libobsensor_exception has occurred!
+ - where: WmfUvcDevicePort.cpp(709):libobsensor::WmfUvcDevicePort::~WmfUvcDevicePort
+ - msg: Camera is no longer connected!
+ - type: class libobsensor::unrecoverable_exception
+ - status: 113
+[12/04 10:23:33.813519][info][10752][Pipeline.cpp:343] [CP0E163000DR] Try to stop streams!
+[12/04 10:23:33.813528][warning][10752][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: DeviceBase.cpp(397)
+ - msg: Device is deactivated/disconnected! DeviceComponentId:6
+ - type: WRONG_API_CALL_SEQUENCE
+ - status: 108
+[12/04 10:23:33.813615][info][10752][Pipeline.cpp:367] [CP0E163000DR] Try to stop pipeline!
+[12/04 10:23:33.813618][info][10752][Pipeline.cpp:343] [CP0E163000DR] Try to stop streams!
+[12/04 10:23:33.813620][warning][10752][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: DeviceBase.cpp(397)
+ - msg: Device is deactivated/disconnected! DeviceComponentId:6
+ - type: WRONG_API_CALL_SEQUENCE
+ - status: 108
+[12/04 10:23:33.813828][info][10752][Pipeline.cpp:367] [CP0E163000DR] Try to stop pipeline!
+[12/04 10:23:33.813843][info][10752][Pipeline.cpp:343] [CP0E163000DR] Try to stop streams!
+[12/04 10:23:33.813852][warning][10752][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: DeviceBase.cpp(397)
+ - msg: Device is deactivated/disconnected! DeviceComponentId:6
+ - type: WRONG_API_CALL_SEQUENCE
+ - status: 108
+[12/04 10:23:33.813897][warning][10752][Pipeline.cpp:61] [CP0E163000DR] Execute failure! A libobsensor_exception has occurred!
+ - where: Pipeline.cpp(61):libobsensor::Pipeline::~Pipeline
+ - msg: Device is deactivated/disconnected! DeviceComponentId:6
+ - type: class libobsensor::recoverable_exception
+ - status: 108
+[12/04 10:23:33.813912][info][10752][Pipeline.cpp:65] [CP0E163000DR] Pipeline destroyed! @0x1B21F935F80
+[12/04 10:23:33.817633][warning][9772][Pipeline.cpp:335] [CP0E163000DR] Wait for frame timeout, you can try to increase the wait time! current timeout=100 [**30 logs in 5997ms, last: 10:23:33.808859**]
+[12/04 10:29:57.288486][info][25440][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/04 10:29:57.309177][info][25440][DeviceManager.cpp:25] Current found device(s): (1)
+[12/04 10:29:57.309182][info][25440][DeviceManager.cpp:34] 	- Name: Gemini 335, PID: 0x0800, SN/ID: CP0E163000DR, Connection: USB3.2
+[12/04 10:29:57.309185][info][25440][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/04 10:29:58.329769][info][25440][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/04 10:29:58.329791][info][25440][DeviceManager.cpp:34] 	- Name: Gemini 335, PID: 0x0800, SN/ID: CP0E163000DR, Connection: USB3.2
+[12/04 10:29:59.365286][info][25440][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/04 10:29:59.381867][info][25440][DeviceManager.cpp:25] Current found device(s): (1)
+[12/04 10:29:59.381871][info][25440][DeviceManager.cpp:34] 	- Name: Gemini 335, PID: 0x0800, SN/ID: CP0E163000DR, Connection: USB3.2
+[12/04 10:29:59.381874][info][25440][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/04 10:30:00.401713][info][25440][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/04 10:30:00.401749][info][25440][DeviceManager.cpp:34] 	- Name: Gemini 335, PID: 0x0800, SN/ID: CP0E163000DR, Connection: USB3.2
+[12/04 10:30:00.407627][info][25440][G330Device.cpp:660] UVCAutoRebootOnFault=true for device: Gemini 335
+[12/04 10:30:00.529947][info][25440][DeviceBase.cpp:833] key: AppSlot,value:1
+[12/04 10:30:00.529956][info][25440][DeviceBase.cpp:833] key: HwType,value:R1
+[12/04 10:30:00.529957][info][25440][DeviceBase.cpp:833] key: HwVer,value:V1.1
+[12/04 10:30:00.529958][info][25440][DeviceBase.cpp:833] key: IspFwVer,value:20260620
+[12/04 10:30:00.529959][info][25440][DeviceBase.cpp:833] key: IspNeedVer,value:20250930
+[12/04 10:30:00.529960][info][25440][DeviceBase.cpp:833] key: PresetVer,value:3.0.7
+[12/04 10:30:00.699370][warning][25440][PropertyServer.cpp:55] [CP0E163000DR] Property not found to register callback, propertyId: 277
+[12/04 10:30:00.699858][warning][25440][PropertyConfigHandler.hpp:53] Unsupported property '223', skipping getting, return nullvalue
+[12/04 10:30:00.732672][warning][25440][PropertyConfigHandler.hpp:95] Exporting property '190' while stream is not active; the value may differ from what will be applied after streaming starts
+[12/04 10:30:00.737369][warning][25440][PresetHandler.cpp:337] Exporting ROI property '1061' while stream is not active; the value may differ from what will be applied after streaming starts
+[12/04 10:30:00.739020][warning][25440][PresetHandler.cpp:710] Exporting disparity search properties while stream is not active; the values may differ from what will be applied after streaming starts
+[12/04 10:30:00.955160][warning][25440][PropertyConfigHandler.hpp:95] Exporting property '189' while stream is not active; the value may differ from what will be applied after streaming starts
+[12/04 10:30:00.958018][warning][25440][PropertyConfigHandler.hpp:53] Unsupported property '277', skipping getting, return nullvalue
+[12/04 10:30:00.958892][warning][25440][PresetHandler.cpp:337] Exporting ROI property '1060' while stream is not active; the value may differ from what will be applied after streaming starts
+[12/04 10:30:00.959071][info][25440][DeviceManager.cpp:200] Device created successfully! Name: Gemini 335, PID: 0x0800, SN/ID: CP0E163000DR FW: 1.8.10
+[12/04 10:30:00.959105][info][25440][Pipeline.cpp:54] [CP0E163000DR] Pipeline created with device: {name: Gemini 335, sn: CP0E163000DR}, @0x23B821BA370
+[12/04 10:30:00.959378][info][25440][Pipeline.cpp:228] [CP0E163000DR] Check and set config done!
+[12/04 10:30:00.959867][info][25440][Pipeline.cpp:266] [CP0E163000DR] Try to start streams!
+[12/04 10:30:00.959881][info][25440][VideoSensor.cpp:62] [CP0E163000DR] Try to start stream: {type: Color, format: RGB, width: 640, height: 480, fps: 30}
+[12/04 10:30:00.959892][info][25440][SensorBase.cpp:224] [CP0E163000DR] Stream state changed from STOPPED to STARTING@Color
+[12/04 10:30:00.959902][info][25440][VideoSensor.cpp:131] [CP0E163000DR] Start backend stream: {type: Color, format: YUYV, width: 640, height: 480, fps: 30}
+[12/04 10:30:00.964634][info][25440][Pipeline.cpp:293] [CP0E163000DR] Start streams done!
+[12/04 10:30:00.964636][info][25440][Pipeline.cpp:250] [CP0E163000DR] Pipeline start done!
+[12/04 10:30:01.069264][warning][25440][Pipeline.cpp:335] [CP0E163000DR] Wait for frame timeout, you can try to increase the wait time! current timeout=100
+[12/04 10:30:01.562004][info][31236][SensorBase.cpp:224] [CP0E163000DR] Stream state changed from STARTING to STREAMING@Color
+[12/04 10:30:04.170414][warning][17620][Pipeline.cpp:335] [CP0E163000DR] Wait for frame timeout, you can try to increase the wait time! current timeout=100 [**4 logs in 3101ms, last: 10:30:01.471589**]
+[12/04 10:30:06.567822][info][31236][VideoSensor.cpp:181] [CP0E163000DR] Color backend frame callback, frameRate=30.163803fps
+[12/04 10:30:06.570478][info][29580][SensorBase.cpp:415] [CP0E163000DR] Color Streaming... frameRate=30.157780fps
+[12/04 10:30:11.573137][info][31236][VideoSensor.cpp:181] [CP0E163000DR] Color backend frame callback, frameRate=29.970030fps
+[12/04 10:30:11.574502][info][29580][SensorBase.cpp:415] [CP0E163000DR] Color Streaming... frameRate=29.976019fps
+[12/04 10:30:16.579059][info][31236][VideoSensor.cpp:181] [CP0E163000DR] Color backend frame callback, frameRate=29.964043fps
+[12/04 10:30:16.580007][info][29580][SensorBase.cpp:415] [CP0E163000DR] Color Streaming... frameRate=29.970030fps
+[12/04 10:30:21.585270][info][31236][VideoSensor.cpp:181] [CP0E163000DR] Color backend frame callback, frameRate=29.958059fps
+[12/04 10:30:21.586463][info][29580][SensorBase.cpp:415] [CP0E163000DR] Color Streaming... frameRate=29.958059fps
+[12/04 10:30:26.591242][info][31236][VideoSensor.cpp:181] [CP0E163000DR] Color backend frame callback, frameRate=29.964043fps
+[12/04 10:30:26.592941][info][29580][SensorBase.cpp:415] [CP0E163000DR] Color Streaming... frameRate=29.964043fps
+[12/04 10:30:31.597069][info][31236][VideoSensor.cpp:181] [CP0E163000DR] Color backend frame callback, frameRate=29.970030fps
+[12/04 10:30:31.598251][info][29580][SensorBase.cpp:415] [CP0E163000DR] Color Streaming... frameRate=29.964043fps
+[12/04 10:30:36.603004][info][31236][VideoSensor.cpp:181] [CP0E163000DR] Color backend frame callback, frameRate=29.964043fps
+[12/04 10:30:36.604634][info][29580][SensorBase.cpp:415] [CP0E163000DR] Color Streaming... frameRate=29.964043fps
+[12/04 10:30:41.608590][info][31236][VideoSensor.cpp:181] [CP0E163000DR] Color backend frame callback, frameRate=29.964043fps
+[12/04 10:30:41.609642][info][29580][SensorBase.cpp:415] [CP0E163000DR] Color Streaming... frameRate=29.970030fps
+[12/04 10:30:46.615098][info][31236][VideoSensor.cpp:181] [CP0E163000DR] Color backend frame callback, frameRate=29.964043fps
+[12/04 10:30:46.616320][info][29580][SensorBase.cpp:415] [CP0E163000DR] Color Streaming... frameRate=29.958059fps
+[12/04 10:30:51.620542][info][31236][VideoSensor.cpp:181] [CP0E163000DR] Color backend frame callback, frameRate=29.964043fps
+[12/04 10:30:51.621508][info][29580][SensorBase.cpp:415] [CP0E163000DR] Color Streaming... frameRate=29.970030fps
+[12/04 10:30:56.626531][info][31236][VideoSensor.cpp:181] [CP0E163000DR] Color backend frame callback, frameRate=29.964043fps
+[12/04 10:30:56.627945][info][29580][SensorBase.cpp:415] [CP0E163000DR] Color Streaming... frameRate=29.964043fps
+[12/04 10:31:01.632383][info][31236][VideoSensor.cpp:181] [CP0E163000DR] Color backend frame callback, frameRate=29.964043fps
+[12/04 10:31:01.633179][info][29580][SensorBase.cpp:415] [CP0E163000DR] Color Streaming... frameRate=29.970030fps
+[12/04 10:31:06.638611][info][31236][VideoSensor.cpp:181] [CP0E163000DR] Color backend frame callback, frameRate=29.964043fps
+[12/04 10:31:06.640865][info][29580][SensorBase.cpp:415] [CP0E163000DR] Color Streaming... frameRate=29.952078fps
+[12/04 10:31:11.644253][info][31236][VideoSensor.cpp:181] [CP0E163000DR] Color backend frame callback, frameRate=29.964043fps
+[12/04 10:31:11.645106][info][29580][SensorBase.cpp:415] [CP0E163000DR] Color Streaming... frameRate=29.976019fps
+[12/04 10:31:16.650317][info][31236][VideoSensor.cpp:181] [CP0E163000DR] Color backend frame callback, frameRate=29.964043fps
+[12/04 10:31:16.651687][info][29580][SensorBase.cpp:415] [CP0E163000DR] Color Streaming... frameRate=29.958059fps
+[12/04 10:31:21.656153][info][31236][VideoSensor.cpp:181] [CP0E163000DR] Color backend frame callback, frameRate=29.970030fps
+[12/04 10:31:21.657006][info][29580][SensorBase.cpp:415] [CP0E163000DR] Color Streaming... frameRate=29.970030fps
+[12/04 10:31:22.097263][info][25784][DeviceManager.cpp:354] Device changed! removed: 1, added: 0
+[12/04 10:31:22.097281][warning][25784][DeviceBase.cpp:223] Device is deactivated or disconnected while there are still sensors streaming!
+[12/04 10:31:22.110050][info][25784][SensorBase.cpp:61] [CP0E163000DR] SensorBase is destroyed
+[12/04 10:31:22.110221][info][25784][DeviceManager.cpp:25] Removed device(s) list: (1)
+[12/04 10:31:22.110224][info][25784][DeviceManager.cpp:34] 	- Name: Gemini 335, PID: 0x0800, SN/ID: CP0E163000DR, Connection: USB3.2
+[12/04 10:31:22.110226][info][25784][DeviceManager.cpp:25] Current device(s) list: (0)
+[12/04 10:31:22.168568][warning][25440][Pipeline.cpp:335] [CP0E163000DR] Wait for frame timeout, you can try to increase the wait time! current timeout=100
+[12/04 10:31:25.088253][info][25440][Pipeline.cpp:367] [CP0E163000DR] Try to stop pipeline!
+[12/04 10:31:25.088278][info][25440][SensorBase.cpp:224] [CP0E163000DR] Stream state changed from STREAMING to STOPPING@Color
+[12/04 10:31:25.089793][error][25440][WinHelpers.cpp:83] streamReader_->Flush(index) returned: HResult 0xc00d3ea2: "The video recording device is no longer present."
+[12/04 10:31:25.089867][warning][25440][ObException.cpp:32] A unrecoverable_exception has occurred!
+ - where: WinHelpers.cpp(84)
+ - msg: streamReader_->Flush(index) returned: HResult 0xc00d3ea2: "The video recording device is no longer present."
+ - type: PLATFORM
+ - status: 1
+[12/04 10:31:25.089908][warning][25440][WmfUvcDevicePort.cpp:1057] Execute failure! A libobsensor_exception has occurred!
+ - where: WmfUvcDevicePort.cpp(1057):libobsensor::WmfUvcDevicePort::stopStream
+ - msg: streamReader_->Flush(index) returned: HResult 0xc00d3ea2: "The video recording device is no longer present."
+ - type: class libobsensor::unrecoverable_exception
+ - status: 1
+[12/04 10:31:25.090022][warning][25440][VideoSensor.cpp:286] [CP0E163000DR] Failed to stop video stream port: streamReader_->Flush(index) returned: HResult 0xc00d3ea2: "The video recording device is no longer present."
+[12/04 10:31:25.090032][warning][25440][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: DeviceBase.cpp(397)
+ - msg: Device is deactivated/disconnected! DeviceComponentId:0
+ - type: WRONG_API_CALL_SEQUENCE
+ - status: 108
+[12/04 10:31:25.090049][warning][25440][VideoSensor.cpp:293] [CP0E163000DR] Failed to send stop stream vendor command: Device is deactivated/disconnected! DeviceComponentId:0
+[12/04 10:31:25.090058][info][25440][SensorBase.cpp:224] [CP0E163000DR] Stream state changed from STOPPING to STOPPED@Color
+[12/04 10:31:25.090408][info][25440][SensorBase.cpp:61] [CP0E163000DR] SensorBase is destroyed
+[12/04 10:31:25.090535][info][25440][Pipeline.cpp:343] [CP0E163000DR] Try to stop streams!
+[12/04 10:31:25.090539][warning][25440][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: DeviceBase.cpp(397)
+ - msg: Device is deactivated/disconnected! DeviceComponentId:6
+ - type: WRONG_API_CALL_SEQUENCE
+ - status: 108
+[12/04 10:31:25.090670][info][25440][Pipeline.cpp:367] [CP0E163000DR] Try to stop pipeline!
+[12/04 10:31:25.090678][info][25440][Pipeline.cpp:343] [CP0E163000DR] Try to stop streams!
+[12/04 10:31:25.090682][warning][25440][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: DeviceBase.cpp(397)
+ - msg: Device is deactivated/disconnected! DeviceComponentId:6
+ - type: WRONG_API_CALL_SEQUENCE
+ - status: 108
+[12/04 10:31:25.090882][info][25440][Pipeline.cpp:367] [CP0E163000DR] Try to stop pipeline!
+[12/04 10:31:25.090889][info][25440][Pipeline.cpp:343] [CP0E163000DR] Try to stop streams!
+[12/04 10:31:25.090894][warning][25440][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: DeviceBase.cpp(397)
+ - msg: Device is deactivated/disconnected! DeviceComponentId:6
+ - type: WRONG_API_CALL_SEQUENCE
+ - status: 108
+[12/04 10:31:25.090926][warning][25440][Pipeline.cpp:61] [CP0E163000DR] Execute failure! A libobsensor_exception has occurred!
+ - where: Pipeline.cpp(61):libobsensor::Pipeline::~Pipeline
+ - msg: Device is deactivated/disconnected! DeviceComponentId:6
+ - type: class libobsensor::recoverable_exception
+ - status: 108
+[12/04 10:31:25.090934][info][25440][Pipeline.cpp:65] [CP0E163000DR] Pipeline destroyed! @0x23B821BA370
+[12/04 10:31:25.269720][warning][14620][Pipeline.cpp:335] [CP0E163000DR] Wait for frame timeout, you can try to increase the wait time! current timeout=100 [**29 logs in 3101ms, last: 10:31:25.088153**]
+[12/04 10:31:27.785549][info][25440][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/04 10:31:27.802786][info][25440][DeviceManager.cpp:25] Current found device(s): (1)
+[12/04 10:31:27.802790][info][25440][DeviceManager.cpp:34] 	- Name: Gemini 335, PID: 0x0800, SN/ID: CP0E163000DR, Connection: USB3.2
+[12/04 10:31:27.802792][info][25440][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/04 10:31:28.826947][info][25440][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/04 10:31:28.826977][info][25440][DeviceManager.cpp:34] 	- Name: Gemini 335, PID: 0x0800, SN/ID: CP0E163000DR, Connection: USB3.2
+[12/04 10:31:29.857341][info][25440][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/04 10:31:29.873867][info][25440][DeviceManager.cpp:25] Current found device(s): (1)
+[12/04 10:31:29.873871][info][25440][DeviceManager.cpp:34] 	- Name: Gemini 335, PID: 0x0800, SN/ID: CP0E163000DR, Connection: USB3.2
+[12/04 10:31:29.873873][info][25440][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/04 10:31:30.893266][info][25440][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/04 10:31:30.893285][info][25440][DeviceManager.cpp:34] 	- Name: Gemini 335, PID: 0x0800, SN/ID: CP0E163000DR, Connection: USB3.2
+[12/04 10:31:30.898728][info][25440][G330Device.cpp:660] UVCAutoRebootOnFault=true for device: Gemini 335
+[12/04 10:31:30.922602][info][25440][DeviceBase.cpp:833] key: AppSlot,value:1
+[12/04 10:31:30.922606][info][25440][DeviceBase.cpp:833] key: HwType,value:R1
+[12/04 10:31:30.922606][info][25440][DeviceBase.cpp:833] key: HwVer,value:V1.1
+[12/04 10:31:30.922607][info][25440][DeviceBase.cpp:833] key: IspFwVer,value:20260620
+[12/04 10:31:30.922608][info][25440][DeviceBase.cpp:833] key: IspNeedVer,value:20250930
+[12/04 10:31:30.922609][info][25440][DeviceBase.cpp:833] key: PresetVer,value:3.0.7
+[12/04 10:31:31.092663][warning][25440][PropertyServer.cpp:55] [CP0E163000DR] Property not found to register callback, propertyId: 277
+[12/04 10:31:31.093113][warning][25440][PropertyConfigHandler.hpp:53] Unsupported property '223', skipping getting, return nullvalue
+[12/04 10:31:31.120781][warning][25440][PropertyConfigHandler.hpp:95] Exporting property '190' while stream is not active; the value may differ from what will be applied after streaming starts
+[12/04 10:31:31.125036][warning][25440][PresetHandler.cpp:337] Exporting ROI property '1061' while stream is not active; the value may differ from what will be applied after streaming starts
+[12/04 10:31:31.126650][warning][25440][PresetHandler.cpp:710] Exporting disparity search properties while stream is not active; the values may differ from what will be applied after streaming starts
+[12/04 10:31:31.450781][warning][25440][PropertyConfigHandler.hpp:95] Exporting property '189' while stream is not active; the value may differ from what will be applied after streaming starts
+[12/04 10:31:31.453837][warning][25440][PropertyConfigHandler.hpp:53] Unsupported property '277', skipping getting, return nullvalue
+[12/04 10:31:31.454660][warning][25440][PresetHandler.cpp:337] Exporting ROI property '1060' while stream is not active; the value may differ from what will be applied after streaming starts
+[12/04 10:31:31.454808][info][25440][DeviceManager.cpp:200] Device created successfully! Name: Gemini 335, PID: 0x0800, SN/ID: CP0E163000DR FW: 1.8.10
+[12/04 10:31:31.454826][info][25440][Pipeline.cpp:54] [CP0E163000DR] Pipeline created with device: {name: Gemini 335, sn: CP0E163000DR}, @0x23B821BA700
+[12/04 10:31:31.455023][info][25440][Pipeline.cpp:228] [CP0E163000DR] Check and set config done!
+[12/04 10:31:31.455426][info][25440][Pipeline.cpp:266] [CP0E163000DR] Try to start streams!
+[12/04 10:31:31.455434][info][25440][VideoSensor.cpp:62] [CP0E163000DR] Try to start stream: {type: Color, format: RGB, width: 640, height: 480, fps: 30}
+[12/04 10:31:31.455441][info][25440][SensorBase.cpp:224] [CP0E163000DR] Stream state changed from STOPPED to STARTING@Color
+[12/04 10:31:31.455446][info][25440][VideoSensor.cpp:131] [CP0E163000DR] Start backend stream: {type: Color, format: YUYV, width: 640, height: 480, fps: 30}
+[12/04 10:31:31.458897][info][25440][Pipeline.cpp:293] [CP0E163000DR] Start streams done!
+[12/04 10:31:31.458899][info][25440][Pipeline.cpp:250] [CP0E163000DR] Pipeline start done!
+[12/04 10:31:31.562455][warning][25440][Pipeline.cpp:335] [CP0E163000DR] Wait for frame timeout, you can try to increase the wait time! current timeout=100
+[12/04 10:31:32.056578][info][20912][SensorBase.cpp:224] [CP0E163000DR] Stream state changed from STARTING to STREAMING@Color
+[12/04 10:31:34.663506][warning][19024][Pipeline.cpp:335] [CP0E163000DR] Wait for frame timeout, you can try to increase the wait time! current timeout=100 [**4 logs in 3101ms, last: 10:31:31.966019**]
+[12/04 10:31:37.061770][info][20912][VideoSensor.cpp:181] [CP0E163000DR] Color backend frame callback, frameRate=30.169830fps
+[12/04 10:31:37.063329][info][20616][SensorBase.cpp:415] [CP0E163000DR] Color Streaming... frameRate=30.169830fps
+[12/04 10:31:42.067573][info][20912][VideoSensor.cpp:181] [CP0E163000DR] Color backend frame callback, frameRate=29.964043fps
+[12/04 10:31:42.069325][info][20616][SensorBase.cpp:415] [CP0E163000DR] Color Streaming... frameRate=29.964043fps
+[12/04 10:31:47.073741][info][20912][VideoSensor.cpp:181] [CP0E163000DR] Color backend frame callback, frameRate=29.964043fps
+[12/04 10:31:47.075531][info][20616][SensorBase.cpp:415] [CP0E163000DR] Color Streaming... frameRate=29.964043fps
+[12/04 10:31:47.743209][warning][20616][Pipeline.cpp:324] [CP0E163000DR] Output frameset queue is full, drop oldest frameset!
+[12/04 10:31:50.776129][warning][11728][Pipeline.cpp:324] [CP0E163000DR] Output frameset queue is full, drop oldest frameset! [**3 logs in 3032ms, last: 10:31:47.842312**]
+[12/04 10:31:52.079632][info][20912][VideoSensor.cpp:181] [CP0E163000DR] Color backend frame callback, frameRate=29.964043fps
+[12/04 10:31:52.081283][info][20616][SensorBase.cpp:415] [CP0E163000DR] Color Streaming... frameRate=29.964043fps
+[12/04 10:31:57.085565][info][20912][VideoSensor.cpp:181] [CP0E163000DR] Color backend frame callback, frameRate=29.964043fps
+[12/04 10:31:57.086988][info][20616][SensorBase.cpp:415] [CP0E163000DR] Color Streaming... frameRate=29.970030fps
+[12/04 10:32:01.725875][info][25440][Pipeline.cpp:367] [CP0E163000DR] Try to stop pipeline!
+[12/04 10:32:01.725896][info][25440][Pipeline.cpp:343] [CP0E163000DR] Try to stop streams!
+[12/04 10:32:01.725906][info][25440][SensorBase.cpp:224] [CP0E163000DR] Stream state changed from STREAMING to STOPPING@Color
+[12/04 10:32:01.761898][info][25440][SensorBase.cpp:224] [CP0E163000DR] Stream state changed from STOPPING to STOPPED@Color
+[12/04 10:32:01.762280][info][25440][Pipeline.cpp:357] [CP0E163000DR] Sensor stream stopped, sensorType=Color
+[12/04 10:32:01.762283][info][25440][Pipeline.cpp:363] [CP0E163000DR] Stop streams done!
+[12/04 10:32:01.762720][info][25440][Pipeline.cpp:393] [CP0E163000DR] Stop pipeline done!
+[12/04 10:32:01.762733][info][25440][Pipeline.cpp:65] [CP0E163000DR] Pipeline destroyed! @0x23B821BA700
+[12/04 10:32:01.762858][info][25440][SensorBase.cpp:61] [CP0E163000DR] SensorBase is destroyed
+[12/04 10:32:01.762915][info][25440][SensorBase.cpp:61] [CP0E163000DR] SensorBase is destroyed

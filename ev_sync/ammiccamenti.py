@@ -1,9 +1,8 @@
-"""Blocco 2: ammiccamenti trovati nel VIDEO e confrontati con l'EEG frontale.
+"""Ammiccamenti trovati nel VIDEO e confrontati con l'EEG frontale.
 
-VIDEO: un segnale di "apertura" degli occhi per frame (EAR, oppure 1 - chiusura dai blendshapes)
-diviso per il valore a occhi aperti. Il valore a occhi aperti e' il 90o percentile mobile su ~10 s
-(25/11: con la mediana mobile, durante il gesto - occhi chiusi per ~70% del tempo - la "base"
-diventava il valore a occhi chiusi e uscivano eventi falsi). Un evento comincia quando l'apertura
+VIDEO: l'apertura degli occhi per frame (EAR) divisa per il valore a occhi aperti. Il valore a occhi
+aperti e' il 90o percentile mobile su ~10 s (non la mediana: durante il gesto gli occhi sono chiusi
+per ~70% del tempo e la mediana diventerebbe il valore a occhi chiusi). Un evento comincia quando l'apertura
 relativa scende sotto `soglia` e finisce quando risale sopra soglia + isteresi x (1 - soglia)
 (due soglie: il rumore non fa scattare nulla). Di ogni evento: inizio, minimo, fine (passaggi per
 `soglia`, interpolati tra i frame a cavallo), profondita' (1 - minimo).
@@ -13,7 +12,7 @@ EEG: un ammiccamento fa ruotare l'occhio verso l'alto (fenomeno di Bell) e lasci
 picco POSITIVO di ~100-300 uV. Si cercano i picchi positivi della deviazione dalla base locale
 (eog_closures.deviazione: mediana mobile su 0,8 s) sopra una soglia adattiva (max(min_uv, k x rumore)).
 Questo metodo vede bene gli ammiccamenti ma NON le chiusure lunghe: un gradino piu' lungo di mezza
-finestra viene assorbito dalla mediana (25/11: precisione 57% sulle chiusure). Quindi il confronto
+finestra viene assorbito dalla mediana. Quindi il confronto
 riguarda solo gli ammiccamenti; le chiusure lunghe le verifica gia' il rapporto (metodo a pendenza),
 e i picchi EEG dentro una chiusura lunga non contano come ammiccamenti persi.
 

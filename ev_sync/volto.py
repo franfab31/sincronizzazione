@@ -1,24 +1,22 @@
-"""Parametri del volto da un frame (blocco 2 del piano di tesi): posa della testa, posizione,
-occhi e direzione dello sguardo.
+"""Parametri del volto da un frame: posa della testa, posizione, occhi e direzione dello sguardo.
 
 Si usa lo stesso modello di eye_state.py (MediaPipe Face Landmarker, 478 punti), chiedendo in piu'
 due uscite che il modello sa gia' dare:
   - la MATRICE DI TRASFORMAZIONE del volto (4x4): rotazione e traslazione della testa rispetto a un
     volto "canonico" frontale -> yaw, pitch, roll [gradi] e posizione [cm, approssimata: il modello
     assume una camera standard, non conosce l'ottica della Orbbec];
-  - i BLENDSHAPES: 52 punteggi 0..1 (convenzione ARKit), tra cui eyeBlink* (palpebra chiusa) e
-    eyeLook* (dove guarda l'occhio). NON sono una misura indipendente: MediaPipe li calcola con una
-    piccola rete a partire dagli stessi punti del volto (25/11: correlazione -1,00 con l'EAR e +0,99
-    con lo sguardo dall'iride). Servono come controllo di coerenza e per la convenzione dei segni.
+  - i BLENDSHAPES (convenzione ARKit): qui si usano solo eyeBlinkLeft/Right, la chiusura di ogni
+    palpebra da 0 (aperta) a 1 (chiusa). Non sono una misura indipendente: MediaPipe li calcola dagli
+    stessi punti del volto (correlazione -1,00 con l'EAR).
 
 Sguardo dall'IRIDE: il centro dell'iride (punti 468 e 473) rispetto agli angoli dell'occhio.
   sguardo_h  ~0 = al centro; positivo = verso la SINISTRA della persona (dal suo punto di vista)
-  sguardo_v  positivo = verso l'alto; lo zero NON e' "sguardo dritto" (25/11: +0,085 guardando la
-             camera): il centro dell'iride non sta sulla linea degli angoli, con uno scarto personale
+  sguardo_v  positivo = verso l'alto; lo zero NON e' "sguardo dritto": il centro dell'iride non sta
+             sulla linea degli angoli, con uno scarto personale
 Sono rapporti (spostamento / larghezza dell'occhio), non gradi: per avere i gradi (e togliere lo
-scarto) serve una calibrazione con punti guardati (compito di sguardo guidato del protocollo).
+scarto) serve una calibrazione con punti guardati.
 
-SEGNI di yaw/pitch/roll, verificati con apps/prova_guidata.py il 01/12 (movimenti di 40-55 gradi):
+SEGNI di yaw/pitch/roll (verificati con movimenti guidati di 40-55 gradi):
   yaw   positivo = testa girata alla SINISTRA della persona
   pitch positivo = testa in GIU' (mento verso il petto); negativo = in su
   roll  positivo = testa inclinata verso la spalla DESTRA
@@ -65,11 +63,9 @@ class MisuraVolto:
     ear_dx: float
     blink_sx: float | None
     blink_dx: float | None
-    # sguardo: dall'iride (rapporti) e dai blendshapes (punteggi), media dei due occhi
+    # sguardo dall'iride (rapporti), media dei due occhi
     sguardo_h: float
     sguardo_v: float
-    sguardo_h_bs: float | None
-    sguardo_v_bs: float | None
     # per disegnare: punta del naso e centri delle iridi, in pixel
     naso: tuple[float, float]
     iridi: tuple[tuple[float, float], tuple[float, float]]
@@ -107,7 +103,7 @@ def iride_nell_occhio(p, est: int, int_: int, iride: int) -> tuple[float, float]
 
 class AnalizzatoreVolto:
     """Come EyeState, ma con posa della testa, blendshapes e sguardo. E' piu' lento di qualche ms
-    a frame: per ora si usa dopo la registrazione (apps/parametri_video.py), non dal vivo."""
+    a frame: si usa dopo la registrazione (apps/parametri_video.py)."""
 
     def __init__(self, model_path: str):
         if not os.path.exists(model_path):
@@ -164,17 +160,8 @@ class AnalizzatoreVolto:
         sguardo_h = 0.5 * ((h_dx - 0.5) + (0.5 - h_sx))
         sguardo_v = 0.5 * (v_dx + v_sx)
 
-        # sguardo dai blendshapes (convenzione ARKit: Left = occhio sinistro della persona; confermata il 25/11
-        # dalla correlazione +0,99 con lo sguardo dall'iride)
-        sguardo_h_bs = sguardo_v_bs = None
-        if bs:
-            sguardo_h_bs = 0.5 * ((bs["eyeLookOutLeft"] - bs["eyeLookInLeft"])
-                                  + (bs["eyeLookInRight"] - bs["eyeLookOutRight"]))
-            sguardo_v_bs = 0.5 * ((bs["eyeLookUpLeft"] + bs["eyeLookUpRight"])
-                                  - (bs["eyeLookDownLeft"] + bs["eyeLookDownRight"]))
-
         return MisuraVolto(yaw, pitch, roll, tx, ty, tz, cx, cy, larghezza, ear_sx, ear_dx,
-                           blink_sx, blink_dx, sguardo_h, sguardo_v, sguardo_h_bs, sguardo_v_bs,
+                           blink_sx, blink_dx, sguardo_h, sguardo_v,
                            p[PUNTA_NASO], (p[OCCHIO_DX[2]], p[OCCHIO_SX[2]]))
 
     def close(self) -> None:

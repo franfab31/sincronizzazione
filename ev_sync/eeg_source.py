@@ -25,7 +25,6 @@ class EegSample:
     n: int                # numero del campione (da PacketTimer)
     arrival: float        # istante di arrivo al PC [s]
     values: list[float]   # i 14 canali in microvolt, nell'ordine di EPOC_CHANNELS
-    ts_lsl: float         # timestamp LSL messo da EmotivPRO (per diagnosi; l'etichetta usata e' quella di PacketTimer)
 
 
 def channel_labels(info) -> list[str]:
@@ -41,7 +40,7 @@ def channel_labels(info) -> list[str]:
 
 class EegSource:
     def __init__(self, stream_type: str = "EEG", buffer_s: float = 30.0, timeout: float = 5.0,
-                 modulus: int = 128, stable_ppm: float = 200.0, stable_span_s: float = 2.0):
+                 modulus: int = 256, stable_ppm: float = 200.0, stable_span_s: float = 2.0):
         streams = resolve_byprop("type", stream_type, timeout=timeout)
         if not streams:
             raise RuntimeError(f"nessuno stream LSL di tipo '{stream_type}': il caschetto e' acceso e trasmette?")
@@ -92,7 +91,7 @@ class EegSource:
     # ------------------------------------------------------------- il thread in sottofondo
     def _run(self) -> None:
         while not self._stop.is_set():
-            values, ts = self._inlet.pull_sample(timeout=0.5)
+            values, _ = self._inlet.pull_sample(timeout=0.5)
             if not values:   # tempo scaduto senza campioni
                 continue
             arrival = local_clock()   # subito: e' l'informazione piu' preziosa
@@ -101,7 +100,7 @@ class EegSource:
                 n = self._timer.push(int(values[self._i_counter]), arrival)
                 if n >= 0:
                     canali = [values[i] for i in self._i_channels]
-                    self._buffer.append(EegSample(n, arrival, canali, ts))
+                    self._buffer.append(EegSample(n, arrival, canali))
 
     # ------------------------------------------------------------- lettura (dal programma principale)
     def stable(self) -> bool:
@@ -122,10 +121,6 @@ class EegSource:
         """Quando e' arrivato l'ultimo campione (None se nessuno): serve a capire se il segnale si e' fermato."""
         with self._lock:
             return self._ultimo_arrivo
-
-    def lost(self) -> int:
-        with self._lock:
-            return self._timer.lost()
 
     def snapshot(self) -> list[EegSample]:
         """Una copia di tutto il buffer (gli ultimi buffer_s secondi)."""

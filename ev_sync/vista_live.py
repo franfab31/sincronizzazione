@@ -7,10 +7,7 @@ stesso asse dei tempi, gia' allineati con lo scostamento della calibrazione.
 
 Se la sincronizzazione e' buona, la discesa dell'EAR e il gradino dell'EEG cadono nello stesso punto
 (stessa x). La linea bianca a destra e' "adesso" (il frame che si vede sopra). L'EEG si ferma un po'
-prima: e' il ritardo con cui arriva al PC (~150 ms), la zona grigia "in arrivo".
-
-Con sinc=True lo stesso pannello accompagna il frame consegnato dall'Aligner (finestra "sincronizzato"
-di registra.py): video ed EEG insieme, in ritardo di ~150-180 ms sulla diretta.
+prima, perche' arriva al PC dopo il video: la zona grigia.
 
 Il pannello e' solo per lo schermo: le immagini salvate in video.mp4 non lo contengono.
 """
@@ -45,9 +42,6 @@ class _Anello:
         self.v[self.pos] = v
         self.pos = (self.pos + 1) % self.cap
         self.n = min(self.n + 1, self.cap)
-
-    def ultimo_t(self) -> float | None:
-        return None if self.n == 0 else float(self.t[self.pos - 1])
 
     def dati(self) -> tuple[np.ndarray, np.ndarray]:
         """Tutti i valori in ordine, dal piu' vecchio al piu' nuovo."""
@@ -84,11 +78,8 @@ class VistaLive:
         self._eeg.append(t_eeg - self.offset, v)
 
     # ------------------------------------------------------------- il disegno
-    def pannello(self, larghezza: int, t_adesso: float, sinc: bool = False) -> np.ndarray:
-        """L'immagine del pannello (altezza x larghezza), con 'adesso' = etichetta del frame mostrato.
-        sinc=False: il frame e' quello in diretta, l'EEG si ferma prima (zona grigia "in arrivo").
-        sinc=True:  il frame e' quello consegnato dall'Aligner (in ritardo), quindi il suo EEG c'e'
-                    fino ad 'adesso'; i dati piu' recenti di 'adesso' non si disegnano."""
+    def pannello(self, larghezza: int, t_adesso: float) -> np.ndarray:
+        """L'immagine del pannello (altezza x larghezza), con 'adesso' = etichetta del frame mostrato."""
         h, w = self.altezza, larghezza
         if getattr(self, "_sfondo", None) is None or self._sfondo.shape[:2] != (h, w):
             self._sfondo = np.full((h, w, 3), SFONDO, dtype=np.uint8)   # costa: si fa una volta sola
@@ -149,20 +140,7 @@ class VistaLive:
                     cv2.FONT_HERSHEY_SIMPLEX, 0.38, COL_EEG, 1)
         cv2.putText(img, f"{self.scala_uv:.0f} uV", (x_adesso + 4, r_eeg[0] + 30),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.35, TESTO, 1)
-        if sinc and ultimo_eeg is not None:
-            manca = (t_adesso - ultimo_eeg) * 1e3
-            if manca < 2e3 / self.rate_hz + 1:
-                cv2.putText(img, "completo", (x_adesso + 4, r_eeg[1] - 6), cv2.FONT_HERSHEY_SIMPLEX, 0.38, COL_EAR, 1)
-            else:
-                cv2.putText(img, "manca", (x_adesso + 4, r_eeg[1] - 22), cv2.FONT_HERSHEY_SIMPLEX, 0.35, TESTO, 1)
-                cv2.putText(img, f"{manca:.0f} ms", (x_adesso + 4, r_eeg[1] - 6), cv2.FONT_HERSHEY_SIMPLEX, 0.38,
-                            (80, 80, 255), 1)
-        elif ultimo_eeg is not None:
-            rit = (t_adesso - ultimo_eeg) * 1e3
-            cv2.putText(img, "arriva", (x_adesso + 4, r_eeg[1] - 22), cv2.FONT_HERSHEY_SIMPLEX, 0.35, TESTO, 1)
-            cv2.putText(img, f"+{rit:.0f} ms", (x_adesso + 4, r_eeg[1] - 6), cv2.FONT_HERSHEY_SIMPLEX, 0.38,
-                        TESTO if rit < 300 else (80, 80, 255), 1)
-        else:
+        if ultimo_eeg is None:
             cv2.putText(img, "in attesa", (x_adesso + 4, r_eeg[1] - 6), cv2.FONT_HERSHEY_SIMPLEX, 0.35, TESTO, 1)
         return img
 

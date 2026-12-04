@@ -14,7 +14,6 @@ il lato del contorno che sta sopra la x media dei punti.
 """
 from __future__ import annotations
 
-import math
 from collections import deque
 
 
@@ -60,12 +59,6 @@ class LowerEnvelopeFit:
     def eval(self, x: float) -> float:
         """La y della retta in x."""
         return self._slope * (x - self._xref) + self._intercept + self._yref
-
-    def inverse(self, y: float) -> float:
-        """La x in cui la retta vale y (NaN se non c'e' una retta)."""
-        if not self._valid or self._slope == 0.0:
-            return math.nan
-        return (y - self._yref - self._intercept) / self._slope + self._xref
 
     def fit(self) -> bool:
         """Ricalcola la retta con i punti attuali. True se ci e' riuscito."""

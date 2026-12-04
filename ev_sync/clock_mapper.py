@@ -5,14 +5,13 @@ Per ogni frame conosciamo il tempo secondo la camera (t_camera) e l'istante di a
 La retta dal basso su (t_camera, arrivo) toglie il ritardo variabile e segue la deriva
 (la camera non va esattamente alla velocita' dichiarata).
 
-Protezione (10/11): la retta dal basso funziona solo se ogni tanto un frame arriva "in fretta".
+Protezione: la retta dal basso funziona solo se ogni tanto un frame arriva "in fretta".
 Se invece i frame restano in coda in modo stabile (il programma non sta dietro alla camera), TUTTI
 gli arrivi sono in ritardo e la retta, da sola, piano piano salirebbe fino a loro: le etichette dei
-frame slitterebbero di centinaia di ms (successo il 09/11: +300 ms dopo ~20 s di coda).
+frame slitterebbero di centinaia di ms.
 Per questo si guarda di quanto ogni frame arriva sopra la retta: se nell'ultimo secondo nemmeno un
 frame e' arrivato entro hold_s dalla retta, c'e' una coda. Finche' dura, la retta resta quella di
 prima e i frame in coda non entrano nel calcolo (non dicono niente sull'orologio).
-held() conta per quanti frame e' successo, holding() dice se sta succedendo adesso.
 """
 from __future__ import annotations
 
@@ -32,8 +31,6 @@ class ClockMapper:
         self._recent = deque(maxlen=recent)   # ritardo sopra la retta degli ultimi frame (~1 s)
         self._t_first = 0.0
         self._line = None           # la retta in uso: (pendenza, x di appoggio, y di appoggio)
-        self._held = 0
-        self._holding = False
 
     def observe(self, t_camera: float, arrival: float) -> None:
         """Un frame: tempo della camera e istante di arrivo."""
@@ -44,12 +41,9 @@ class ClockMapper:
         if self._line is not None and t_camera - self._t_first >= self._settle_s:
             self._recent.append(arrival - self._eval(t_camera))
             if len(self._recent) == self._recent.maxlen and min(self._recent) > self._hold_s:
-                self._held += 1      # coda stabile: la retta resta quella di prima
-                self._holding = True
-                return
+                return               # coda stabile: la retta resta quella di prima
             if self._recent[-1] > self._hold_s:
                 return               # frame in ritardo: non serve alla retta dal basso, non entra
-        self._holding = False
         self._fit.add(t_camera, arrival)
         if self._fit.fit():
             self._line = (self._fit.slope(), t_camera, self._fit.eval(t_camera))
@@ -66,14 +60,6 @@ class ClockMapper:
 
     def valid(self) -> bool:
         return self._line is not None
-
-    def held(self) -> int:
-        """Per quanti frame la retta e' rimasta ferma perche' i frame erano in coda."""
-        return self._held
-
-    def holding(self) -> bool:
-        """True se adesso i frame sono in coda (la retta e' ferma)."""
-        return self._holding
 
     def drift_ppm(self) -> float:
         """Quanto la camera e' piu' veloce (+) o piu' lenta (-) del PC, in parti per milione."""

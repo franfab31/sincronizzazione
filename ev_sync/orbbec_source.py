@@ -1,13 +1,12 @@
 """Video: la camera Orbbec Gemini 335, letta con il suo SDK (pyorbbecsdk, SDK v2).
 
-Rispetta l'interfaccia CameraSource: stessi metodi, stessi CameraFrame. Prende solo l'immagine a
-colori: la profondita' a questo programma non serve.
+Prende solo l'immagine a colori: la profondita' a questo programma non serve.
 
 t_camera e' il tempo del frame secondo l'orologio della camera (timestamp hardware, in
 microsecondi): e' un istante misurato dalla camera stessa, non un contatore di frame. ClockMapper
 lo porta sull'orologio comune con la retta dal basso e
 toglie il ritardo variabile di USB e driver. Se la camera non da' il timestamp hardware (su
-Windows servono i metadati registrati, vedi LEGGIMI) si ripiega sul tempo di sistema dell'SDK
+Windows servono i metadati registrati, vedi README) si ripiega sul tempo di sistema dell'SDK
 e, in ultimo, sull'istante di arrivo. Quale dei tre si usa si decide al primo frame e resta
 quello per tutta la sessione, perche' la retta dal basso vuole sempre lo stesso orologio.
 
@@ -17,16 +16,17 @@ meta') non conta: lo toglie la calibrazione del gesto.
 from __future__ import annotations
 
 import time
+from dataclasses import dataclass
+from typing import Any
 
 import cv2
 import numpy as np
 
-from .camera_source import CameraFrame, CameraSource
 from .clock import local_clock
 
 try:
     import pyorbbecsdk as ob
-except ImportError:     # senza SDK la webcam funziona lo stesso; open() dira' cosa manca
+except ImportError:     # open() dira' cosa manca
     ob = None
 
 ATTESA_MS = 100         # quanto aspetta wait_for_frames ogni volta [ms]
@@ -36,7 +36,15 @@ NIENTE_FRAME_S = 3.0    # se per questo tempo non arriva nessun frame, read() ri
 TEMPI = (("hardware", "get_timestamp_us"), ("sistema", "get_system_timestamp_us"))
 
 
-class OrbbecSource(CameraSource):
+@dataclass
+class CameraFrame:
+    id: int             # numero del frame ricevuto, da 0
+    t_arrival: float    # istante di arrivo al PC, sull'orologio comune [s]
+    t_camera: float     # tempo del frame secondo la camera [s]
+    img: Any            # l'immagine (array numpy di OpenCV, colori in ordine BGR)
+
+
+class OrbbecSource:
     def __init__(self, width: int = 640, height: int = 480, fps: float = 30.0,
                  anti_flicker_50hz: bool = True):
         self._width = width
@@ -174,17 +182,13 @@ class OrbbecSource(CameraSource):
         print(f"Orbbec: formato {fmt} non gestito")
         return None
 
-    # ------------------------------------------------------------------ il resto del contratto
+    # ------------------------------------------------------------------ il resto
     def fps(self) -> float:
         return self._fps
 
     def name(self) -> str:
         tempo = f", tempo {self._tempo}" if self._tempo else ""
         return f"{self._modello} ({self._width}x{self._height} {self._formato}{tempo})"
-
-    def tempo_usato(self) -> str | None:
-        """'hardware', 'sistema' o 'arrivo' (None prima del primo frame)."""
-        return self._tempo
 
     def close(self) -> None:
         if self._pipeline is not None:

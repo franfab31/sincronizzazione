@@ -12,7 +12,6 @@ from __future__ import annotations
 
 import argparse
 import csv
-import glob
 import json
 import os
 import sys
@@ -21,20 +20,10 @@ import time
 import cv2
 import numpy as np
 
-QUI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, QUI)
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from ev_sync.cartelle import da_analizzare  # noqa: E402
 from ev_sync.report import analyze  # noqa: E402
-
-
-def _tutte():
-    """Le cartelle delle registrazioni, dalla piu' vecchia alla piu' recente."""
-    return sorted(d for d in glob.glob(os.path.join(QUI, "registrazioni", "*")) if os.path.isdir(d))
-
-
-def _ultima():
-    t = _tutte()
-    return t[-1] if t else None
 
 
 # ====================================================================== rivedi
@@ -102,7 +91,8 @@ def _riv_grafico(larghezza, t_eeg, occhi, t_c, fin_eeg, lo, hi, finestra):
 
 
 def cmd_rivedi(a):
-    cartella = a.registrazione or _ultima()
+    scelte = da_analizzare([a.registrazione] if a.registrazione else None, False)
+    cartella = scelte[0] if scelte else None
     if cartella is None:
         print("nessuna registrazione in registrazioni/")
         return 1
@@ -252,8 +242,7 @@ def _rap_grafico(r, nome):
 
 
 def cmd_rapporto(a):
-    tutte = _tutte()
-    cartelle = tutte if a.tutte else (a.registrazioni or tutte[-1:])
+    cartelle = da_analizzare(a.registrazioni, a.tutte)
     if not cartelle:
         print("nessuna registrazione in registrazioni/")
         return 1

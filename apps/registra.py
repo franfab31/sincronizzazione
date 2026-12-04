@@ -7,14 +7,16 @@ Fasi:
   4. REGISTRAZIONE fino a ESC (o fino a --durata). Ogni campione EEG viene abbinato al suo frame e il
                    frame va su file quando ha tutto il suo EEG.
 
-Se durante la registrazione il segnale si interrompe (piu' di --soglia-perdita secondi senza EEG o
+Se durante la registrazione il segnale si interrompe (piu' di SOGLIA_PERDITA_S secondi senza EEG o
 senza frame), l'offset non e' piu' affidabile: la registrazione si chiude, resta salvata con
 "interrotta": true in info.json, e il programma riparte dalle 4 chiusure in una cartella nuova.
+Intanto la finestra resta aperta con un messaggio: il video se c'e', lo schermo nero se la camera e'
+scollegata; caschetto e camera si ricollegano da soli.
 
-    python apps/registra.py                                  # fino a ESC
-    python apps/registra.py --durata 600                     # 10 minuti
-    python apps/registra.py --durata 1800 --controlli-ogni-min 3   # bip di controllo per verificare l'allineamento
-    python apps/registra.py --mostra-eeg                     # EAR ed EEG sotto il video
+    python apps/registra.py                          # fino a ESC
+    python apps/registra.py --durata 600             # 10 minuti
+    python apps/registra.py --durata 1800 --controlli 3   # bip di controllo ogni 3 minuti
+    python apps/registra.py --mostra-eeg             # EAR ed EEG sotto il video
 """
 from __future__ import annotations
 
@@ -29,11 +31,11 @@ from collections import deque
 import cv2
 import numpy as np
 
-QUI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, QUI)
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from ev_sync.aligner_eeg import AlignerEEG  # noqa: E402
 from ev_sync.calibration import calibrate  # noqa: E402
+from ev_sync.cartelle import RADICE, REGISTRAZIONI  # noqa: E402
 from ev_sync.clock import local_clock  # noqa: E402
 from ev_sync.clock_mapper import ClockMapper  # noqa: E402
 from ev_sync.closure_counter import ClosureCounter  # noqa: E402
@@ -56,7 +58,13 @@ RECUPERO_S = 0.080        # un frame preso piu' di 80 ms dopo la ripresa e' "in 
                           # elaborarlo (occhi, schermo) finche' la coda della camera non si svuota
 CONSEGNA_S = 0.005        # ogni quanto il thread di consegna abbina l'EEG nuovo ai frame
 EEG_PER_GIRO = 128        # campioni EEG passati all'allineatore al massimo in una volta (0,5 s)
+SOGLIA_PERDITA_S = 0.5    # oltre questi secondi senza EEG o senza frame la sincronizzazione e' persa
+                          # (e' anche mezzo giro del contatore dell'EPOC X: oltre, il conteggio dei
+                          # campioni potrebbe sbagliare di un giro)
 DA_VERIFICARE_S = 2.0     # perdita del segnale: i secondi prima della perdita da guardare con cautela
+BIP_PER_GRUPPO = 3        # --controlli: bip in ogni gruppo
+BIP_OGNI_S = 4.0          # --controlli: secondi tra due bip dello stesso gruppo
+ATTESA_CAMERA_S = 2.0     # camera scollegata: ogni quanto si riprova ad aprirla
 VISTA_FINESTRA_S = 5.0    # --mostra-eeg: secondi visibili nel pannello
 VISTA_SCALA_UV = 800.0    # --mostra-eeg: microvolt coperti dalla riga dell'EEG
 
@@ -65,18 +73,11 @@ def argomenti():
     ap = argparse.ArgumentParser(description="Registrazione Orbbec + EEG (EPOC X) allineati.")
     ap.add_argument("--durata", type=float, default=0.0,
                     help="secondi di registrazione dall'AVVIO, poi si ferma da sola (0 = fino a ESC)")
-    ap.add_argument("--controlli-ogni-min", type=float, default=0.0, metavar="MIN",
-                    help="un gruppo di bip ogni MIN minuti: a ogni bip chiudi gli occhi di scatto (~1 s). "
+    ap.add_argument("--controlli", type=float, default=0.0, metavar="MIN",
+                    help=f"ogni MIN minuti {BIP_PER_GRUPPO} bip: a ogni bip chiudi gli occhi di scatto (~1 s). "
                          "Servono ad analizza.py rapporto per verificare l'allineamento nel tempo")
-    ap.add_argument("--bip-per-gruppo", type=int, default=3, help="bip in ogni gruppo di controllo (default 3)")
-    ap.add_argument("--bip-ogni-s", type=float, default=4.0, help="secondi tra due bip dello stesso gruppo (default 4)")
-    ap.add_argument("--soglia-perdita", type=float, default=0.5, metavar="S",
-                    help="secondi senza EEG o senza frame oltre i quali la sincronizzazione si considera persa "
-                         "e si rifanno le 4 chiusure (default 0.5; 0 = mai)")
     ap.add_argument("--mostra-eeg", action="store_true", help="mostra EAR ed EEG sotto il video")
-    ap.add_argument("--cartella", default=os.path.join(QUI, "registrazioni"), help="dove salvare")
-    ap.add_argument("--stream", default="EEG", help="tipo dello stream LSL del caschetto (default EEG)")
-    ap.add_argument("--modulo", type=int, default=256, help="modulo del contatore del caschetto (EPOC X: 256)")
+    ap.add_argument("--cartella", default=REGISTRAZIONI, help="dove salvare (default: registrazioni/)")
     return ap.parse_args()
 
 
@@ -84,23 +85,80 @@ def scrivi(img, testo, riga, colore=BIANCO, scala=0.7):
     cv2.putText(img, testo, (10, 30 + 32 * riga), cv2.FONT_HERSHEY_SIMPLEX, scala, colore, 2)
 
 
+class Dispositivi:
+    """Camera, occhi e finestra: restano aperti per tutto il programma, anche tra una parte e l'altra,
+    cosi' dopo una perdita del segnale il video resta a schermo con un messaggio. Il caschetto
+    invece si ricollega a ogni parte (Sessione._collega_eeg)."""
+
+    def __init__(self):
+        self.occhi = EyeState(os.path.join(RADICE, "models", "face_landmarker.task"))
+        self.cam = None
+        self.mapper = ClockMapper()
+        self.nero = np.zeros((480, 640, 3), np.uint8)   # cosa si mostra quando la camera non c'e'
+        self.esci = False             # ESC premuto durante un'attesa
+
+    def apri_camera(self) -> bool:
+        cam = OrbbecSource(640, 480, 30.0)
+        if not cam.open():
+            return False
+        self.cam = cam
+        self.mapper = ClockMapper()   # camera riaperta: il suo orologio riparte da capo
+        print(f"camera: {cam.name()}")
+        return True
+
+    def leggi(self):
+        """Il prossimo frame; None se la camera non ne manda piu' (e allora si chiude)."""
+        f = self.cam.read() if self.cam is not None else None
+        if f is None and self.cam is not None:
+            self.cam.close()
+            self.cam = None
+        return f
+
+    def mostra(self, img, righe: list[str]) -> bool:
+        """Un frame (o lo schermo nero) con un messaggio: la prima riga in rosso. False = ESC."""
+        img = (self.nero if img is None else img).copy()
+        for i, testo in enumerate(righe):
+            scrivi(img, testo, i, ROSSO if i == 0 else BIANCO, 0.7 if i == 0 else 0.6)
+        cv2.imshow("registra", img)
+        if cv2.waitKey(1) == 27:
+            self.esci = True
+        return not self.esci
+
+    def aspetta_camera(self) -> bool:
+        """Finche' la camera non si riapre, schermo nero con il messaggio. False = ESC."""
+        avvisato = False
+        while self.cam is None:
+            if self.apri_camera():
+                break
+            if not avvisato:
+                print("camera scollegata: riprovo ad aprirla ogni pochi secondi (ESC per uscire)")
+                avvisato = True
+            fine = time.monotonic() + ATTESA_CAMERA_S
+            while time.monotonic() < fine:
+                if not self.mostra(None, ["CAMERA SCOLLEGATA", "ricollegala: riprovo da solo (ESC per uscire)"]):
+                    return False
+                time.sleep(0.05)
+        return True
+
+    def chiudi(self) -> None:
+        if self.cam is not None:
+            self.cam.close()
+        self.occhi.close()
+        cv2.destroyAllWindows()
+
+
 class Sessione:
     """Una registrazione: dall'assestamento alla chiusura dei file."""
 
-    def __init__(self, arg, parte: int = 1, continua_da: str | None = None, durata: float | None = None):
+    def __init__(self, arg, disp: Dispositivi, parte: int = 1, continua_da: str | None = None,
+                 durata: float | None = None):
         self.arg = arg
+        self.disp = disp
         self.parte = parte                # dopo una perdita del segnale si riparte dal gesto: parte 2, 3...
         self.continua_da = continua_da    # la cartella della parte precedente
         self.durata = arg.durata if durata is None else durata
 
-        self.eeg = EegSource(stream_type=arg.stream, modulus=arg.modulo, buffer_s=EEG_IN_MEMORIA_S)
-        print(f"caschetto: '{self.eeg.name}' ({self.eeg.nominal_hz:g} Hz)")
-        self.occhi = EyeState(os.path.join(QUI, "models", "face_landmarker.task"))
-        self.cam = OrbbecSource(640, 480, 30.0)
-        if not self.cam.open():
-            raise RuntimeError("Orbbec non trovata (collegata? un altro programma la sta usando?)")
-        print(f"camera: {self.cam.name()}")
-        self.mapper = ClockMapper()
+        self.eeg = None               # il caschetto: si collega all'inizio di esegui()
         self.contatore = ClosureCounter()
 
         self.fase = Phase.WARM_UP
@@ -122,9 +180,9 @@ class Sessione:
         self.bip_fatti = 0
         self.t_ultimo_bip = None
         self.finito = False           # --durata scaduta o sincronizzazione persa
-        self.in_chiusura = False
         self.perdita = None           # motivo e istanti, se la sincronizzazione si e' persa
-        self.t_cam_prec = None
+        self.t_cam_prec = None        # tempo camera dell'ultimo frame registrato
+        self.t_ultimo_frame = None    # quando e' arrivato (orologio comune)
         self.n_eeg_prec = None
         self.buco_eeg_s = 0.0
         self.era_chiuso = False       # aiuto per il gesto
@@ -135,21 +193,73 @@ class Sessione:
 
     # ================================================================== il ciclo
     def esegui(self) -> None:
-        self.eeg.start()
+        if not self.disp.aspetta_camera() or not self._collega_eeg():
+            return
         self.t_inizio = local_clock()
         print("ASSESTAMENTO: guarda la camera a occhi aperti. ESC per uscire.")
         while True:
-            f = self.cam.read()
-            if f is None or not self._un_frame(f):
+            f = self.disp.leggi()
+            if f is None:
+                if self.fase == Phase.ACQUISITION:
+                    self._camera_ferma()
+                    break
+                print("la camera si e' fermata prima della calibrazione: la riapro e si ricomincia")
+                if not self.disp.aspetta_camera():
+                    break
+                self._ricomincia()
+                continue
+            if not self._un_frame(f):
                 break
         self._chiudi()
 
+    def _collega_eeg(self) -> bool:
+        """Si collega al caschetto (stream LSL). Finche' non c'e', il video resta a schermo con un
+        messaggio e si riprova da soli. False = ESC."""
+        esito = {}
+
+        def prova():
+            try:
+                eeg = EegSource(buffer_s=EEG_IN_MEMORIA_S)
+                eeg.start()
+                esito["eeg"] = eeg
+            except Exception as e:    # stream non trovato o non apribile (pylsl usa errori diversi)
+                esito["errore"] = str(e) or type(e).__name__
+
+        titolo = "SEGNALE EEG PERSO: in attesa del caschetto" if self.parte > 1 else "IN ATTESA DEL CASCHETTO"
+        avvisato = False
+        while "eeg" not in esito:
+            esito.pop("errore", None)
+            prova_in_corso = threading.Thread(target=prova, daemon=True)
+            prova_in_corso.start()
+            while prova_in_corso.is_alive():
+                f = self.disp.leggi()
+                if f is None and not self.disp.aspetta_camera():
+                    return False
+                if f is not None and not self.disp.mostra(
+                        f.img, [titolo, "EmotivPRO: caschetto acceso e uscita LSL avviata? (ESC per uscire)"]):
+                    return False
+            if "errore" in esito and not avvisato:
+                print(f"{esito['errore']}: riprovo da solo (ESC per uscire)")
+                avvisato = True
+        self.eeg = esito["eeg"]
+        print(f"caschetto: '{self.eeg.name}' ({self.eeg.nominal_hz:g} Hz)")
+        return True
+
+    def _ricomincia(self) -> None:
+        """La camera si e' fermata prima della calibrazione: si riparte dall'ASSESTAMENTO."""
+        self.fase = Phase.WARM_UP
+        self.contatore = ClosureCounter()
+        self.gesto = None
+        self.t_verifica = None
+        self.prima.clear()
+        self.ear_prima.clear()
+
     def _un_frame(self, f) -> bool:
         """Tutto quello che succede a ogni frame. False = fine (ESC, durata, perdita del segnale)."""
-        self.mapper.observe(f.t_camera, f.t_arrival)
-        t = self.mapper.map(f.t_camera)
+        self.disp.mapper.observe(f.t_camera, f.t_arrival)
+        t = self.disp.mapper.map(f.t_camera)
         in_coda = self.fase == Phase.ACQUISITION and f.t_arrival - t > RECUPERO_S
-        m = None if in_coda else self.occhi.measure(f.img, t)
+        m = None if in_coda else self.disp.occhi.measure(f.img, t)
         ear = m.ear if m is not None else None
         gesto = self.contatore.push(t, ear)
         chiusi = self.contatore.is_closed()
@@ -233,25 +343,25 @@ class Sessione:
         cal = self.cal
         self.fase = Phase.ACQUISITION
         self.t_avvio = adesso
-        if self.arg.controlli_ogni_min > 0:
-            passo = 60.0 * self.arg.controlli_ogni_min
+        if self.arg.controlli > 0:
+            passo = 60.0 * self.arg.controlli
             fine = self.durata if self.durata > 0 else 6 * 3600.0
             g, t_gruppo = 1, passo
             while t_gruppo + 2.0 < fine:
-                for k in range(self.arg.bip_per_gruppo):
-                    t_bip = t_gruppo + k * self.arg.bip_ogni_s
+                for k in range(BIP_PER_GRUPPO):
+                    t_bip = t_gruppo + k * BIP_OGNI_S
                     if t_bip < fine - 2.0:
                         self.programma_bip.append((f"g{g:02d}", k + 1, adesso + t_bip))
                 g, t_gruppo = g + 1, t_gruppo + passo
         print(f"AVVIO: EEG = video + {cal.offset * 1e3:.1f} ms (canale {cal.canale})")
-        self.allineatore = AlignerEEG(cal.offset, self.eeg.rate_hz(), fps=self.cam.fps())
+        self.allineatore = AlignerEEG(cal.offset, self.eeg.rate_hz(), fps=self.disp.cam.fps())
         cartella = os.path.join(self.arg.cartella, time.strftime("%Y%m%d_%H%M%S"))
         altezza, larghezza = f.img.shape[:2]
-        self.writer = Writer(cartella, cal.offset, self.cam.fps(), (larghezza, altezza), background=True, info={
+        self.writer = Writer(cartella, cal.offset, self.disp.cam.fps(), (larghezza, altezza), info={
             "data": time.strftime("%Y-%m-%d %H:%M:%S"),
             "caschetto": self.eeg.name,
             "eeg_hz": self.eeg.rate_hz(),
-            "camera": self.cam.name(),
+            "camera": self.disp.cam.name(),
             "offset_ms": cal.offset * 1e3,
             "canale_occhi": cal.canale,
             "disaccordo_chiusure_ms": cal.spread * 1e3,
@@ -263,7 +373,7 @@ class Sessione:
         print(f"registrazione in {cartella}")
         if self.arg.mostra_eeg:
             self.vista = VistaLive(cal.offset, canale=cal.canale, finestra_s=VISTA_FINESTRA_S,
-                                   scala_uv=VISTA_SCALA_UV, rate_hz=self.eeg.rate_hz(), fps=self.cam.fps())
+                                   scala_uv=VISTA_SCALA_UV, rate_hz=self.eeg.rate_hz(), fps=self.disp.cam.fps())
             for te, e in self.ear_prima:
                 self.vista.add_ear(te, e)
         # i frame del gesto vanno su file per primi
@@ -273,7 +383,7 @@ class Sessione:
             if tv >= da_video and fid < f.id:
                 self.immagini[fid] = jpg
                 self.ears[fid] = ear
-                self.allineatore.add_frame(fid, tv, adesso)
+                self.allineatore.add_frame(fid, tv)
         self.prima.clear()
         self.ear_prima.clear()
         # l'EEG piu' vecchio del primo frame non appartiene a nessun frame: si salta
@@ -306,7 +416,7 @@ class Sessione:
             self.ears[f.id] = ear
             if self.vista is not None:
                 self.vista.add_ear(t, ear)
-            self.allineatore.add_frame(f.id, t, local_clock(), t_arrivo=f.t_arrival)
+            self.allineatore.add_frame(f.id, t)
         self._passa_eeg_e_consegna(local_clock())
 
     def _passa_eeg_e_consegna(self, adesso) -> None:
@@ -325,18 +435,19 @@ class Sessione:
                 self.ultimo_n = s.n
             # flusso dal vivo: ogni campione EEG appena arrivato, con il suo frame (CampioneAllineato).
             # Qui si collega chi deve usare i dati dal vivo (per esempio un modello).
-            self.allineatore.pop_campioni(adesso)
+            self.allineatore.pop_campioni()
             for o in self.allineatore.pop_ready(adesso):
                 fase = "calibrazione" if o.frame.id < self.primo_registrato else "registrazione"
                 self.writer.write(o, self.immagini.pop(o.frame.id, None), fase, self.ears.pop(o.frame.id, None))
 
     def _controlla_perdita(self, f, adesso) -> None:
-        """Oltre --soglia-perdita secondi senza EEG, con campioni EEG mancanti o senza frame, la
+        """Oltre SOGLIA_PERDITA_S secondi senza EEG, con campioni EEG mancanti o senza frame, la
         registrazione si chiude (resta salvata, segnata) e si riparte dal gesto."""
-        soglia = self.arg.soglia_perdita
+        soglia = SOGLIA_PERDITA_S
         gap_camera = None if self.t_cam_prec is None else f.t_camera - self.t_cam_prec
         self.t_cam_prec = f.t_camera
-        if soglia <= 0 or self.perdita is not None or self.finito:
+        self.t_ultimo_frame = adesso
+        if self.perdita is not None or self.finito:
             return
         ua = self.eeg.ultimo_arrivo()
         inizio = adesso
@@ -348,6 +459,16 @@ class Sessione:
             motivo, inizio = f"la camera non ha mandato frame per {gap_camera:.2f} s", adesso - gap_camera
         else:
             return
+        self._segna_perdita(motivo, inizio)
+
+    def _camera_ferma(self) -> None:
+        """La camera non manda piu' frame (read() rinuncia dopo qualche secondo): durante la
+        registrazione e' una perdita come le altre."""
+        if self.fase == Phase.ACQUISITION and self.perdita is None and not self.finito:
+            inizio = self.t_ultimo_frame if self.t_ultimo_frame is not None else local_clock()
+            self._segna_perdita("la camera non manda piu' frame", inizio)
+
+    def _segna_perdita(self, motivo: str, inizio: float) -> None:
         off = self.cal.offset
         self.perdita = {"motivo": motivo, "dopo_s_dall_avvio": inizio - self.t_avvio,
                         "perdita_t_eeg": inizio + off, "da_verificare_da_t_eeg": inizio + off - DA_VERIFICARE_S}
@@ -374,6 +495,8 @@ class Sessione:
     def _disegna(self, img, adesso, senza_volto) -> None:
         if self.fase == Phase.WARM_UP:
             scrivi(img, "ASSESTAMENTO: guarda la camera", 0, GIALLO)
+            if not self.eeg.stable():
+                scrivi(img, "in attesa del segnale EEG...", 5, ROSSO, 0.6)
         elif self.fase == Phase.CALIBRATION and self.t_verifica is not None:
             scrivi(img, "VERIFICA NELL'EEG...", 0, GIALLO)
         elif self.fase == Phase.CALIBRATION:
@@ -394,7 +517,6 @@ class Sessione:
             scrivi(img, "volto non trovato", 2, ROSSO)
 
     def _chiudi(self) -> None:
-        self.in_chiusura = True
         if self._thread_consegna is not None:
             self._ferma_consegna = True
             self._thread_consegna.join(timeout=2.0)
@@ -402,12 +524,16 @@ class Sessione:
             fine = local_clock() + self.allineatore.max_wait_s   # l'EEG degli ultimi frame
             while local_clock() < fine:
                 self._passa_eeg_e_consegna(local_clock())
-                time.sleep(0.02)
-        self.cam.close()
-        self.occhi.close()
-        cv2.destroyAllWindows()
+                f = None
+                if self.perdita is not None:
+                    f = self.disp.leggi() if self.disp.cam is not None else None
+                    self.disp.mostra(None if f is None else f.img,
+                                     ["SINCRONIZZAZIONE PERSA", self.perdita["motivo"],
+                                      "salvo questa parte, poi si rifanno le 4 chiusure"])
+                if f is None:
+                    time.sleep(0.02)
         if self.writer is not None:
-            for o in self.allineatore.flush(local_clock()):
+            for o in self.allineatore.flush():
                 fase = "calibrazione" if o.frame.id < self.primo_registrato else "registrazione"
                 self.writer.write(o, self.immagini.pop(o.frame.id, None), fase, self.ears.pop(o.frame.id, None))
             self.writer.close({"interrotta": self.perdita is not None, "perdita": self.perdita,
@@ -417,30 +543,27 @@ class Sessione:
                   + (f" ({w.incomplete} frame con EEG incompleto)" if w.incomplete else ""))
         else:
             print("nessuna calibrazione riuscita: niente registrazione")
-        self.eeg.stop()
+        if self.eeg is not None:
+            self.eeg.stop()
 
 
 def main() -> int:
     arg = argomenti()
+    try:
+        disp = Dispositivi()
+    except FileNotFoundError as e:
+        print(f"ERRORE: {e}")
+        return 1
     avvia_audio()
     parte, continua_da, durata = 1, None, arg.durata
     try:
+        if not disp.apri_camera():
+            print("ERRORE: Orbbec non trovata (collegata? un altro programma la sta usando?)")
+            return 1
         while True:
-            sessione = None
-            for _ in range(12):           # dopo una perdita lo stream EEG puo' metterci un po' a tornare
-                try:
-                    sessione = Sessione(arg, parte, continua_da, durata)
-                    break
-                except RuntimeError as e:
-                    print(f"ERRORE: {e}")
-                    if parte == 1:
-                        return 1
-                    print("  riprovo tra 5 s (Ctrl+C per uscire)")
-                    time.sleep(5.0)
-            if sessione is None:
-                return 1
+            sessione = Sessione(arg, disp, parte, continua_da, durata)
             sessione.esegui()
-            if sessione.perdita is None or sessione.writer is None:
+            if disp.esci or sessione.perdita is None or sessione.writer is None:
                 break                     # fine normale (ESC o --durata)
             if durata > 0:
                 durata -= sessione.perdita["dopo_s_dall_avvio"]
@@ -452,6 +575,7 @@ def main() -> int:
     except KeyboardInterrupt:
         print("interrotto")
     finally:
+        disp.chiudi()
         ferma_audio()
     return 0
 
